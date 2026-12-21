@@ -1,0 +1,10 @@
+dataset,n,n0,n1,IR,features,missing_cells,grouped,protocol,source,license,source_status
+BCWO,699,458,241,1.900414937759336,9,16,True,R145 M12-S/M13 formal,bcwo.csv,not independently certified,local file SHA matched
+Haberman,306,225,81,2.7777777777777777,3,0,False,R145 M12-S/M13 formal,Haberman.data,not independently certified,local file SHA matched
+Heart,303,164,139,1.1798561151079137,13,6,False,R145 M12-S/M13 formal,heart_disease_cleveland.data,not independently certified,local file SHA matched
+Hepatitis,155,123,32,3.84375,19,167,False,R145 M12-S/M13 formal,hepatitis.data,not independently certified,local file SHA matched
+Mammographic,961,516,445,1.1595505617977528,5,162,False,R145 M12-S/M13 formal,mammographic_masses.data,not independently certified,local file SHA matched
+Pima,768,500,268,1.8656716417910448,8,652,False,R145 M12-S/M13 formal,pima.csv,not independently certified,origin pending
+Sick,2800,2629,171,15.374269005847953,29,4556,False,R145 M12-S/M13 formal,sick.data,not independently certified,local file SHA matched
+WDBC,569,357,212,1.6839622641509433,30,0,False,R145 M12-S/M13 formal,WDBC.data,not independently certified,local file SHA matched
+WPBC,198,151,47,3.2127659574468086,33,4,False,R145 M12-S/M13 formal,wpbc.data,not independently certified,local file SHA matched

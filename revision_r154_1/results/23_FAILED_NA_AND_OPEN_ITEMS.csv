@@ -1,9 +1,0 @@
-﻿category,item_id,status,detail,owner
-CONTROLLED_IR_NA,EXP10_40_INFEASIBLE_CELLS,NA_SUPPORT,WDBC 50:1/100:1 (<10 positive Sub rows) and Sick 5:1/10:1 (below natural IR 15.37) across 10 folds = 40 legally infeasible tasks; not fabricated.,SCIENTIFIC_BOUNDARY
-DATA_REDISTRIBUTION,MAMMOGRAPHY_OPENML_310_RAW,LOCAL_ONLY_NO_RAW_UPLOAD,OpenML declares licence='Public' without explicit SPDX license; download script and SHA256/MD5 published instead of raw ARFF.,COMPLIANCE
-DATA_REDISTRIBUTION,ABALONE19_KEEL_RAW,UCI_CCBY4_SCRIPT_PUBLISHED,KEEL raw .dat not uploaded; deterministic UCI CC BY 4.0 (DOI 10.24432/C55C7W) conversion script published with full attribution (exact 0-diff verification).,COMPLIANCE
-PATIENT_INDEPENDENCE,BCWO_AND_MAMMOGRAPHY_GROUPING,LIMITATION_DISCLOSED,BCWO has 645 unique IDs across 699 rows; Mammography_OpenML lacks patient IDs (3329-row identical-feature group kept intact under M-A). Neither claims patient-level independence.,SCIENTIFIC_BOUNDARY
-EXTERNAL_SCOPE,HIGH_DIM_MULTI_DOMAIN,LIMITATION_DISCLOSED,Neither Mammography_OpenML (6 features) nor Abalone19_KEEL (8 features) is high-dimensional; explicitly disclosed without adding unapproved 3rd dataset.,SCIENTIFIC_BOUNDARY
-HISTORICAL_REPRO,R145_PYTORCH_INITIAL_WEIGHTS_RNG,REPRO_LIMITED_EVIDENCE,Historical R145 checkpoints omitted initial PyTorch student weights/RNG; clean-dir reproduction passes 0.0 determinism & perturbation on all 4 datasets.,SCIENTIFIC_BOUNDARY
-AUTHOR_ADMIN,ED02_ZENODO_DOI,AUTHOR_PENDING,Author must mint permanent Zenodo DOI from final GitHub release tag and insert into Code Availability.,AUTHOR
-AUTHOR_ADMIN,ED03_ED04_SUBMISSION_AND_EXTENSION,AUTHOR_PENDING,"Author must finalize clean revised manuscript docx, export point-by-point PDF, confirm extension/correspondence with Scientific Reports editor, and submit.",AUTHOR

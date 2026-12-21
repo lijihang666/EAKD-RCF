@@ -1,0 +1,9 @@
+# Scientific Boundaries & Known Limitations
+
+1. **No statistically confirmed pairwise superiority**: Across N = 9 core datasets (Friedman chi^2 = 67.32, p = 2.55e-07), Final-A ranks #1/20 on macro MCC (0.612250 vs Stacking 0.611491) and #6 on Friedman average rank (8.11 vs Stacking 6.22), with zero Holm-adjusted pairwise p < 0.05 (min Holm p = 0.7422).
+2. **Conventional KD + RCF exceeds Final-A on core MCC**: Across all 41 formal configs, `KD_RCF` achieves MCC = 0.618654 (#1/41) vs Final-A 0.612250 (#2/41).
+3. **Direct teacher selection in 51.56% of core folds**: In 116/225 core folds (`LR` 39, `RF` 28, `ensemble` 27, `XGB` 22), RCF outputs a teacher directly without invoking the student MLP at inference. EAKD-RCF is not a single-student deployment method.
+4. **Factorial & Brier regularization evidence**: Main effects of temperature (+0.004696), reliability (+0.002877), and candidate pool (+0.008294) all have 95% CIs crossing zero; Brier regularization (mu_B = 0.05) has marginal effect.
+5. **Extreme minority scarcity failure**: On `Abalone19_KEEL` (32 positives total, ~5 Val positives/fold), validation threshold optimization is unstable and the >40 teacher-pool gate is disabled (MCC = 0.0407, verified AUC = 0.756372). On Controlled IR Sick 100:1, Teacher Ensemble (0.7931) exceeds Final-A (0.7364).
+6. **Domain & clinical scope**: Both external datasets are low-dimensional tabular benchmarks (6 and 8 features) without patient IDs; they do not constitute patient-level clinical validation or high-dimensional omics generalization.
+7. **Reproducibility scope**: Historical 9,225 core checkpoints lack saved PyTorch RNG states/weights for bit-exact full-grid retrain; full reproduction is verified via exact prediction replay plus deterministic representative-fold retraining in clean environments.

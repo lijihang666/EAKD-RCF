@@ -1,0 +1,7 @@
+winner,n
+fixed,74
+teacher_pool:LR,39
+rcf,35
+teacher_pool:RF,28
+teacher,27
+teacher_pool:XGB,22

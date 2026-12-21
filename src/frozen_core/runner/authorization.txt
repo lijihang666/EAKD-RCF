@@ -1,0 +1,4 @@
+EAKD-RCF Public Release Authorization (Frozen Final-A)
+Scope: Formal 9-dataset core benchmark (EXP02-18), controlled IR, teacher degradation & label noise,
+sensitivity sweeps, and external benchmarks (Mammography_OpenML M-A and Abalone19_KEEL 5x5).
+Frozen configuration hash: 6558b7e1e61fe9d8b484ea6aaadc4f035133e04f17fd0b3be5f9ee6cd9f4585a

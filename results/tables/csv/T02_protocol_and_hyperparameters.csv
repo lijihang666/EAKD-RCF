@@ -1,0 +1,11 @@
+﻿Component,Scope / Identifier,Frozen Specification (Final-A)
+Outer Validation,Core 9-DS & Abalone19_KEEL,5 repeats × 5 folds stratified CV (seeds 42–46; 25 folds/dataset)
+External Group Adaptation,Mammography_OpenML only,"Pre-locked M-A: balanced_group_kfold (5×5, 100% identical-feature group isolation; giant 3,329-row group intact)"
+Inner Split & Evaluation,M12-S Unified Protocol,80/20 Sub/Val split inside D_train; SAME D_sub-fitted base models predict Val and Test (no mismatched refit)
+Teacher OOF Calibration,M13 Target-Excluded OOF,"5-fold inner OOF in D_sub; LR/RF 3-fold sigmoid Platt calibrated, XGBoost RAW_BY_DESIGN; weights w_m ∝ 1/(Brier_raw,m+1e-6) fit on D_sub \ D_k"
+Dynamic Temperature,Frozen EAKD Schedule,"T_i = 1 + H_i^2 (T_min=1.0, T_max=2.0, γ=2.0), normalized binary entropy H_i ∈ [0,1]"
+Reliability Strength,Global Fold-Level Scalar,"r_i = y_i p_i^T + (1-y_i)(1-p_i^T); ell_i = 0.05 + 0.45*clip((r_i-0.5)/0.5,0,1); bar-lambda = mean(ell_i) broadcast (NOT per-sample)"
+Student MLP & Loss,Frozen Student Final-A,"MLP 64-32-1 (ReLU, dropout 0.1), Adam lr=0.01, wd=1e-4, batch 128, max 200 ep, patience 30, grad clip 5.0; EN weights β=0.999 on BCE & T_i^2 KL; Brier μ_B=0.05"
+RCF Candidate Pool,Support-Gated Pool,"fixed (0.75s+0.25t, always on); rcf (10-feat logistic α∈[0.50,0.95] if |Val|≥60 & 2 classes); teacher & LR/RF/XGB if min(bincount(y_sub))>40"
+Selection & Guards,Validation-Side Guarded,"Paired RAW/Platt + 199-pt MCC grid τ∈[0.01,0.99]; guards ΔECE≤0.03/0.04, ΔBrier≤0.015/0.020; tie tol 0.005; fallback to fixed"
+Metric Sanitization,Frozen core.py L601,"Probabilities clipped to [1e-8, 1-1e-8] for AUC, AP, Brier/Brier0/1, Balanced Brier, ECE (10-bin), BSS (D_sub prevalence), NLL (eps=1e-8)"
