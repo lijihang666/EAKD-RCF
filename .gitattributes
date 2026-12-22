@@ -1,0 +1,2 @@
+# Preserve exact raw bytes across Windows, Linux, and macOS so SHA256SUMS.txt verifies byte-for-byte.
+* -text
