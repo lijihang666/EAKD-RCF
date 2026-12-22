@@ -1,0 +1,38 @@
+\begin{table}[htbp]\centering\scriptsize
+\caption{Table S11a. Historical 225-fold core computational cost and deployment footprint (strictly separate from fresh CPU benchmark).}
+\label{tab:table_s11a_historical_225fold_cost}
+\begin{tabular}{lccccccccccccccc}
+\toprule
+\textbf{method} & \textbf{n\_folds} & \textbf{mean\_seconds\_total} & \textbf{mean\_train\_s} & \textbf{mean\_post\_s} & \textbf{mean\_teacher\_shared\_s} & \textbf{mean\_full\_train\_s\_raw} & \textbf{n\_missing\_full\_train\_s} & \textbf{mean\_single\_infer\_ms} & \textbf{mean\_batch\_infer\_ms} & \textbf{mean\_bytes\_pickle} & \textbf{mean\_peak\_mb} & \textbf{core\_mean\_full\_train\_s\_recovered} & \textbf{val\_calibration\_threshold\_opportunity} & \textbf{timing\_source} & \textbf{cost\_cohort} \\
+\midrule
+A & 225 & 10.3384 & NA & NA & NA & NA & 225 & 84.3018 & 98.3855 & 2637422.2800 & NA & 90.6656 & Yes (Val RAW/Platt + candidate pool) & RECOVERED\_FROM\_R145\_CHECKPOINTS + FRESH\_R154\_1\_BENCHMARK & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+AdaBoost & 225 & 1.5546 & 0.2337 & 1.0069 & 0.0000 & 1.2406 & 0 & 21.8241 & 24.5677 & 31833.5333 & 520.0201 & 1.2406 & Yes (paired Val RAW/Platt + MCC grid) & R145\_T15\_DIRECT & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+BKD & 225 & 8.2441 & 7.2674 & 0.8887 & 81.6853 & 89.8414 & 0 & 5.0304 & 6.5969 & 21104.2089 & 510.4739 & 89.8414 & Yes (paired Val RAW/Platt + MCC grid) & R145\_T15\_DIRECT & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+BalancedRF & 225 & 3.1947 & 1.5317 & 1.0109 & 0.0000 & 2.5426 & 0 & 39.0855 & 47.6248 & 4719022.1644 & 519.3250 & 2.5426 & Yes (paired Val RAW/Platt + MCC grid) & R145\_T15\_DIRECT + FRESH\_R154\_1\_BENCHMARK & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+CB-DistillGrad & 225 & 8.8626 & 7.9250 & 0.8525 & 81.6853 & 90.4628 & 0 & 4.8660 & 6.2414 & 21047.0800 & 509.5740 & 90.4628 & Yes (paired Val RAW/Platt + MCC grid) & R145\_T15\_DIRECT & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+CBD & 225 & 11.9971 & 11.0163 & 0.8797 & 81.6853 & 93.5813 & 0 & 5.0874 & 8.1248 & 21073.6311 & 509.5248 & 93.5813 & Yes (paired Val RAW/Platt + MCC grid) & R145\_T15\_DIRECT + FRESH\_R154\_1\_BENCHMARK & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+CCKD & 225 & 7.9736 & 7.0130 & 0.8750 & 81.6853 & 89.5733 & 0 & 4.9583 & 6.3726 & 21147.1822 & 510.6662 & 89.5733 & Yes (paired Val RAW/Platt + MCC grid) & R145\_T15\_DIRECT & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+CalibKD & 225 & 8.2246 & 7.2523 & 0.8868 & 81.6853 & 89.8244 & 0 & 4.9304 & 6.2352 & 21055.2044 & 511.5810 & 89.8244 & Yes (paired Val RAW/Platt + MCC grid) & R145\_T15\_DIRECT & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+EasyEnsemble & 225 & 4.7477 & 1.8676 & 1.0239 & 0.0000 & 2.8915 & 0 & 131.9826 & 145.2672 & 327686.2356 & 519.3250 & 2.8915 & Yes (paired Val RAW/Platt + MCC grid) & R145\_T15\_DIRECT + FRESH\_R154\_1\_BENCHMARK & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+KD & 225 & 7.5331 & NA & NA & NA & NA & 225 & 5.6928 & 7.2030 & 37743.2133 & NA & 89.0927 & Yes (Val RAW/Platt + MCC grid) & RECOVERED\_FROM\_R145\_CHECKPOINTS + FRESH\_R154\_1\_BENCHMARK & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+KD\_RCF & 225 & 1.2550 & NA & NA & NA & NA & 225 & 77.7943 & 89.6282 & 2518737.9778 & NA & 89.0927 & Yes (identical Val RCF pool as A) & RECOVERED\_FROM\_R145\_CHECKPOINTS + FRESH\_R154\_1\_BENCHMARK & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+LR & 225 & 1.1241 & 0.0296 & 1.0127 & 0.0000 & 1.0423 & 0 & 5.4391 & 6.1117 & 3638.3067 & 518.6336 & 1.0423 & Yes (paired Val RAW/Platt + MCC grid) & R145\_T15\_DIRECT + FRESH\_R154\_1\_BENCHMARK & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+RF & 225 & 2.8992 & 1.2781 & 1.0153 & 0.0000 & 2.2934 & 0 & 38.9091 & 48.1279 & 2522576.5867 & 518.6336 & 2.2934 & Yes (paired Val RAW/Platt + MCC grid) & R145\_T15\_DIRECT + FRESH\_R154\_1\_BENCHMARK & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+RUSBoost & 225 & 1.6275 & 0.3078 & 1.0037 & 0.0000 & 1.3114 & 0 & 21.4992 & 24.6454 & 143967.7600 & 520.0201 & 1.3114 & Yes (paired Val RAW/Platt + MCC grid) & R145\_T15\_DIRECT & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+SMOTE + LR & 225 & 2.1672 & 0.3915 & 1.0077 & 0.0000 & 1.3992 & 0 & 60.7169 & 63.7062 & 9551.5956 & 520.0201 & 1.3992 & Yes (paired Val RAW/Platt + MCC grid) & R145\_T15\_DIRECT + FRESH\_R154\_1\_BENCHMARK & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+SRW-KD & 225 & 8.7843 & 7.7791 & 0.9071 & 81.6853 & 90.3715 & 0 & 5.0507 & 7.7833 & 21100.9333 & 511.8226 & 90.3715 & Yes (paired Val RAW/Platt + MCC grid) & R145\_T15\_DIRECT & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+Soft Voting & 225 & 2.6126 & 1.0011 & 1.0077 & 0.0000 & 2.0088 & 0 & 39.3136 & 47.5013 & 1927447.7289 & 520.0201 & 2.0088 & Yes (paired Val RAW/Platt + MCC grid) & R145\_T15\_DIRECT + FRESH\_R154\_1\_BENCHMARK & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+Stacking & 225 & 7.5584 & 5.6719 & 1.0039 & 0.0000 & 6.6758 & 0 & 38.9689 & 47.4813 & 1927705.5511 & 520.0201 & 6.6758 & Yes (paired Val RAW/Platt + MCC grid) & R145\_T15\_DIRECT + FRESH\_R154\_1\_BENCHMARK & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+UMKD-UDD-adapted & 225 & 8.4256 & 7.4610 & 0.8782 & 81.6853 & 90.0245 & 0 & 4.9305 & 6.4043 & 21097.6889 & 510.6332 & 90.0245 & Yes (paired Val RAW/Platt + MCC grid) & R145\_T15\_DIRECT & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+XGBoost & 225 & 1.3104 & 0.1743 & 1.0222 & 0.0000 & 1.1965 & 0 & 6.3505 & 8.5164 & 352117.7111 & 518.6347 & 1.1965 & Yes (paired Val RAW/Platt + MCC grid) & R145\_T15\_DIRECT + FRESH\_R154\_1\_BENCHMARK & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+Yang-ATD-adapted & 225 & 8.2235 & 7.2580 & 0.8786 & 81.6853 & 89.8220 & 0 & 5.0043 & 6.3362 & 21095.2844 & 509.9486 & 89.8220 & Yes (paired Val RAW/Platt + MCC grid) & R145\_T15\_DIRECT & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+ensemble & 225 & 1.6428 & NA & NA & NA & NA & 225 & 109.0453 & 131.0242 & 3826673.6311 & NA & 81.6853 & Yes (Val RAW/Platt + MCC grid) & RECOVERED\_FROM\_R145\_CHECKPOINTS + FRESH\_R154\_1\_BENCHMARK & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+fixed & 225 & 1.7385 & NA & NA & NA & NA & 225 & 114.7349 & 136.7615 & 3862626.6978 & NA & 90.6656 & Yes (Val RAW/Platt + MCC grid) & RECOVERED\_FROM\_R145\_CHECKPOINTS + FRESH\_R154\_1\_BENCHMARK & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+noKD\_RCF & 225 & 8.8841 & NA & NA & NA & NA & 225 & 83.9999 & 99.3240 & 2647783.4978 & NA & 89.2004 & Yes (identical Val RCF pool as A) & RECOVERED\_FROM\_R145\_CHECKPOINTS + FRESH\_R154\_1\_BENCHMARK & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+student & 225 & 0.1249 & NA & NA & NA & NA & 225 & 5.8765 & 6.9055 & 37832.4844 & NA & 90.6656 & Yes (Val RAW/Platt + MCC grid) & RECOVERED\_FROM\_R145\_CHECKPOINTS + FRESH\_R154\_1\_BENCHMARK & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+supervised & 225 & 0.1290 & NA & NA & NA & NA & 225 & 5.9157 & 7.2924 & 37770.6444 & NA & 7.5151 & Yes (Val RAW/Platt + MCC grid) & RECOVERED\_FROM\_R145\_CHECKPOINTS + FRESH\_R154\_1\_BENCHMARK & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+teacher\_only & 225 & 1.0473 & NA & NA & NA & NA & 225 & 66.7029 & 77.3608 & 2116872.6222 & NA & 81.6853 & Yes (Val RAW/Platt + teacher pool) & RECOVERED\_FROM\_R145\_CHECKPOINTS + FRESH\_R154\_1\_BENCHMARK & HISTORICAL\_225\_CORE\_FOLDS\_ONLY \\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\footnotesize\textit{Historical cohort only; never pooled with Table S11b fresh single-threaded CPU measurements.}
+\end{table}

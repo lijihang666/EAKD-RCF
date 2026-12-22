@@ -1,0 +1,7 @@
+﻿category,count,pct
+Fixed fusion,74,32.888888888888886
+Adaptive fusion,35,15.555555555555555
+Teacher Ensemble,27,12.0
+LR Teacher,39,17.333333333333332
+RF Teacher,28,12.444444444444445
+XGBoost Teacher,22,9.777777777777779

@@ -1,0 +1,20 @@
+\begin{table}[htbp]\centering\scriptsize
+\caption{Table S14a. Dataset-block Friedman omnibus test results across all nine evaluation metrics (20 main methods, N = 9 datasets, df = 19).}
+\label{tab:table_s14a_friedman_all9_metrics}
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{metric} & \textbf{direction} & \textbf{n\_datasets} & \textbf{n\_methods} & \textbf{df} & \textbf{friedman\_chi2} & \textbf{friedman\_p} & \textbf{omnibus\_sig\_0\_05} & \textbf{note} \\
+\midrule
+MCC & higher\_is\_better & 9 & 20 & 19 & 67.3238 & 0.0000 & True & Omnibus Friedman significance does NOT imply pairwise superiority of Final-A after Holm correction \\
+F1 & higher\_is\_better & 9 & 20 & 19 & 59.8762 & 0.0000 & True & Omnibus Friedman significance does NOT imply pairwise superiority of Final-A after Holm correction \\
+GMean & higher\_is\_better & 9 & 20 & 19 & 53.3746 & 0.0000 & True & Omnibus Friedman significance does NOT imply pairwise superiority of Final-A after Holm correction \\
+AP & higher\_is\_better & 9 & 20 & 19 & 84.4540 & 0.0000 & True & Omnibus Friedman significance does NOT imply pairwise superiority of Final-A after Holm correction \\
+AUC & higher\_is\_better & 9 & 20 & 19 & 81.9333 & 0.0000 & True & Omnibus Friedman significance does NOT imply pairwise superiority of Final-A after Holm correction \\
+ECE & lower\_is\_better & 9 & 20 & 19 & 63.3810 & 0.0000 & True & Omnibus Friedman significance does NOT imply pairwise superiority of Final-A after Holm correction \\
+Brier & lower\_is\_better & 9 & 20 & 19 & 94.1302 & 0.0000 & True & Omnibus Friedman significance does NOT imply pairwise superiority of Final-A after Holm correction \\
+NLL & lower\_is\_better & 9 & 20 & 19 & 93.5651 & 0.0000 & True & Omnibus Friedman significance does NOT imply pairwise superiority of Final-A after Holm correction \\
+BSS & higher\_is\_better & 9 & 20 & 19 & 93.9016 & 0.0000 & True & Omnibus Friedman significance does NOT imply pairwise superiority of Final-A after Holm correction \\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\footnotesize\textit{Omnibus significance indicates global differences among the 20 methods and must NOT be interpreted as pairwise significance of EAKD-RCF over all comparators.}
+\end{table}

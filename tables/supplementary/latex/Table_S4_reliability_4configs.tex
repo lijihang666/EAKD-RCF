@@ -1,0 +1,15 @@
+\begin{table}[htbp]\centering\scriptsize
+\caption{Table S4. Four formal reliability weighting mechanism comparisons across nine core datasets.}
+\label{tab:table_s4_reliability_4configs}
+\begin{tabular}{lccccccccc}
+\toprule
+\textbf{Reliability Config} & \textbf{MCC} & \textbf{F1} & \textbf{GMean} & \textbf{AP} & \textbf{AUC} & \textbf{ECE} & \textbf{Brier} & \textbf{NLL} & \textbf{BSS} \\
+\midrule
+101 & 0.6045 & 0.7138 & 0.7783 & \underline{0.7967} & \underline{0.8781} & 0.0798 & \underline{0.1040} & \underline{0.3302} & \underline{0.4787} \\
+A & \textbf{0.6123} & \underline{0.7178} & \underline{0.7809} & \textbf{0.7974} & \textbf{0.8791} & 0.0793 & \textbf{0.1037} & \textbf{0.3290} & \textbf{0.4810} \\
+REL\_BALANCED & \underline{0.6081} & \textbf{0.7188} & \textbf{0.7815} & 0.7945 & 0.8772 & \textbf{0.0781} & 0.1041 & 0.3307 & 0.4784 \\
+REL\_CONDITIONAL & 0.6040 & 0.7110 & 0.7757 & 0.7942 & 0.8765 & \underline{0.0785} & 0.1045 & 0.3311 & 0.4759 \\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\footnotesize\textit{Global reliability λ (Final-A), fixed REL\_FIXED = 0.275 (101), class-balanced reliability, and class-conditional reliability.}
+\end{table}

@@ -1,0 +1,6 @@
+﻿scope,sub_n1_regime,n_folds,datasets,teacher_gate_pass_pct,rcf_head_pass_pct,fixed_pct,rcf_pct,teacher_branch_pct,mean_MCC
+CORE_9DS,sub_n1<=40 (Teacher gate OFF),50,Hepatitis|WPBC,0.0,0.0,100.0,0.0,0.0,0.4175218660379011
+CORE_9DS,40<sub_n1<=100,50,Haberman|Heart,100.0,0.0,8.0,0.0,92.0,0.4389809022589115
+CORE_9DS,sub_n1>100,125,BCWO|Mammographic|Pima|Sick|WDBC,100.0,100.0,16.0,28.000000000000004,56.00000000000001,0.7594496764333862
+EXTERNAL_SEPARATE,sub_n1<=40 (Teacher gate OFF),25,Abalone19_KEEL,0.0,100.0,36.0,64.0,0.0,0.0407114832041869
+EXTERNAL_SEPARATE,sub_n1>100,25,Mammography_OpenML,100.0,100.0,28.000000000000004,24.0,48.0,0.6011562566887626

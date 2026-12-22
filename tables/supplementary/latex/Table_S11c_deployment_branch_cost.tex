@@ -1,0 +1,17 @@
+\begin{table}[htbp]\centering\scriptsize
+\caption{Table S11c. Final-A historical deployment inference latency and artifact size stratified by actual selected branch across 225 folds.}
+\label{tab:table_s11c_deployment_branch_cost}
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{winner} & \textbf{deploy\_family} & \textbf{n\_folds} & \textbf{pct\_of\_225} & \textbf{mean\_single\_infer\_ms} & \textbf{sd\_single\_infer\_ms} & \textbf{mean\_batch\_infer\_ms} & \textbf{mean\_pickle\_kb} & \textbf{sd\_pickle\_kb} \\
+\midrule
+fixed & Fused\_Student\_Plus\_Teachers & 74 & 32.8889 & 115.5210 & 59.6786 & 122.9245 & 2221.5675 & 1665.8488 \\
+teacher\_pool:LR & Direct\_Teacher\_Bypass & 39 & 17.3333 & 14.0552 & 7.4204 & 14.4395 & 11.0577 & 2.1288 \\
+rcf & Fused\_Student\_Plus\_Teachers & 35 & 15.5556 & 128.3885 & 71.8041 & 171.8752 & 5078.6841 & 2848.0475 \\
+teacher\_pool:RF & Direct\_Teacher\_Bypass & 28 & 12.4444 & 71.9446 & 53.3201 & 86.4448 & 3700.2243 & 1822.5355 \\
+teacher & Direct\_Teacher\_Bypass & 27 & 12.0000 & 117.7789 & 58.5551 & 139.0630 & 4742.5250 & 2441.5976 \\
+teacher\_pool:XGB & Direct\_Teacher\_Bypass & 22 & 9.7778 & 8.3236 & 5.3341 & 13.0181 & 239.8221 & 19.9157 \\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\footnotesize\textit{Confirms EAKD-RCF is NOT a guaranteed single-student lightweight deployment.}
+\end{table}

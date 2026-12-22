@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this code or results, please cite the accompanying manuscript."
 title: "Entropy-driven adaptive knowledge distillation with reliable candidate fusion and selection for imbalanced binary classification"
-version: "1.5.5-revision-candidate"
-date-released: "2026-12-21"
+version: "1.5.6.2-revision"
+date-released: "2026-12-22"
 authors:
   - family-names: Li
     given-names: Jihang
@@ -18,4 +18,4 @@ authors:
     given-names: Hui
 repository-code: "https://github.com/lijihang666/EAKD-RCF"
 license: MIT
-# Note: Zenodo archival DOI will be minted by the authors upon final acceptance/tagging.
+# Note: Manuscript DOI and Zenodo archival DOI are pending author minting/publication and intentionally omitted here.

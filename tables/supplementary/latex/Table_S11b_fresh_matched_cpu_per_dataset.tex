@@ -1,0 +1,41 @@
+\begin{table}[htbp]\centering\scriptsize
+\caption{Table S11b. Fresh single-threaded deterministic CPU component-level benchmark per dataset (WDBC, Hepatitis, Sick r0f0; 10 methods).}
+\label{tab:table_s11b_fresh_matched_cpu_per_dataset}
+\begin{tabular}{lccccccccccccccccc}
+\toprule
+\textbf{dataset} & \textbf{repeat} & \textbf{fold} & \textbf{method} & \textbf{deployed\_branch} & \textbf{uses\_shared\_teachers} & \textbf{shared\_teacher\_s} & \textbf{student\_or\_base\_train\_s} & \textbf{fusion\_head\_train\_s} & \textbf{cal\_and\_threshold\_s} & \textbf{candidate\_selection\_s} & \textbf{standalone\_full\_train\_s} & \textbf{shared\_teacher\_incremental\_s} & \textbf{single\_infer\_ms} & \textbf{batch\_infer\_ms} & \textbf{deployed\_pickle\_bytes} & \textbf{peak\_tracemalloc\_mb} & \textbf{benchmark\_cohort} \\
+\midrule
+WDBC & 0 & 0 & LR & LR & False & 0.0000 & 0.0235 & 0.0000 & 1.0431 & 0.0000 & 1.0666 & 1.0666 & 4.4090 & 4.7526 & 4299.0000 & 0.7457 & FRESH\_MATCHED\_CPU\_R156 \\
+WDBC & 0 & 0 & XGBoost & XGBoost & False & 0.0000 & 0.2153 & 0.0000 & 1.0704 & 0.0000 & 1.2857 & 1.2857 & 5.0018 & 6.3156 & 292131.0000 & 0.9178 & FRESH\_MATCHED\_CPU\_R156 \\
+WDBC & 0 & 0 & Soft Voting & Soft Voting & False & 0.0000 & 1.2161 & 0.0000 & 0.4848 & 0.0000 & 1.7008 & 1.7008 & 16.9818 & 18.5839 & 843775.0000 & 2.1992 & FRESH\_MATCHED\_CPU\_R156 \\
+WDBC & 0 & 0 & Stacking & Stacking & False & 0.0000 & 8.2031 & 0.0000 & 1.0234 & 0.0000 & 9.2265 & 9.2265 & 36.1251 & 38.9692 & 844026.0000 & 2.4304 & FRESH\_MATCHED\_CPU\_R156 \\
+WDBC & 0 & 0 & CBD & CBD & True & 123.9053 & 6.5995 & 0.0000 & 1.0464 & 0.0000 & 131.5511 & 7.6459 & 2.4207 & 4.5042 & 24689.0000 & 10.7957 & FRESH\_MATCHED\_CPU\_R156 \\
+WDBC & 0 & 0 & KD & student & True & 123.9053 & 5.2945 & 0.0000 & 0.0228 & 0.0000 & 129.2226 & 5.3173 & 5.3442 & 5.5579 & 39225.0000 & 5.3450 & FRESH\_MATCHED\_CPU\_R156 \\
+WDBC & 0 & 0 & ensemble & teacher & True & 123.9053 & 0.0000 & 0.0000 & 0.0220 & 0.0000 & 123.9273 & 0.0220 & 105.0866 & 110.1944 & 1664685.0000 & 5.3450 & FRESH\_MATCHED\_CPU\_R156 \\
+WDBC & 0 & 0 & teacher\_only & teacher & True & 123.9053 & 0.0000 & 0.0000 & 0.0872 & 0.0000 & 123.9926 & 0.0873 & 106.0950 & 112.2315 & 1664685.0000 & 5.3450 & FRESH\_MATCHED\_CPU\_R156 \\
+WDBC & 0 & 0 & KD\_RCF & fixed & True & 123.9053 & 5.4966 & 0.0140 & 0.1292 & 0.0000 & 129.5450 & 5.6398 & 110.4238 & 209.2513 & 1701821.0000 & 5.3450 & FRESH\_MATCHED\_CPU\_R156 \\
+WDBC & 0 & 0 & A & fixed & True & 123.9053 & 5.5606 & 0.0141 & 0.1291 & 0.0000 & 129.6091 & 5.7038 & 112.2734 & 125.8400 & 1701759.0000 & 5.3450 & FRESH\_MATCHED\_CPU\_R156 \\
+Hepatitis & 0 & 0 & LR & LR & False & 0.0000 & 0.0196 & 0.0000 & 1.0834 & 0.0000 & 1.1030 & 1.1030 & 4.7977 & 5.2607 & 3720.0000 & 0.2074 & FRESH\_MATCHED\_CPU\_R156 \\
+Hepatitis & 0 & 0 & XGBoost & XGBoost & False & 0.0000 & 0.0789 & 0.0000 & 1.0929 & 0.0000 & 1.1718 & 1.1718 & 5.4991 & 5.2552 & 299677.0000 & 0.8022 & FRESH\_MATCHED\_CPU\_R156 \\
+Hepatitis & 0 & 0 & Soft Voting & Soft Voting & False & 0.0000 & 1.0659 & 0.0000 & 1.0813 & 0.0000 & 2.1472 & 2.1472 & 38.7289 & 39.9300 & 794662.0000 & 2.0489 & FRESH\_MATCHED\_CPU\_R156 \\
+Hepatitis & 0 & 0 & Stacking & Stacking & False & 0.0000 & 6.4023 & 0.0000 & 1.0679 & 0.0000 & 7.4702 & 7.4702 & 39.3930 & 40.5172 & 794593.0000 & 2.1337 & FRESH\_MATCHED\_CPU\_R156 \\
+Hepatitis & 0 & 0 & CBD & CBD & True & 103.8849 & 1.7360 & 0.0000 & 1.0917 & 0.0000 & 106.7126 & 2.8277 & 4.8576 & 3.6542 & 21388.0000 & 4.3879 & FRESH\_MATCHED\_CPU\_R156 \\
+Hepatitis & 0 & 0 & KD & student & True & 103.8849 & 1.4672 & 0.0000 & 0.0209 & 0.0000 & 105.3730 & 1.4881 & 5.0410 & 5.1905 & 30319.0000 & 4.3879 & FRESH\_MATCHED\_CPU\_R156 \\
+Hepatitis & 0 & 0 & ensemble & teacher & True & 103.8849 & 0.0000 & 0.0000 & 0.0198 & 0.0000 & 103.9048 & 0.0199 & 111.2679 & 112.7789 & 1521516.0000 & 4.3879 & FRESH\_MATCHED\_CPU\_R156 \\
+Hepatitis & 0 & 0 & teacher\_only & teacher & True & 103.8849 & 0.0000 & 0.0000 & 0.0203 & 0.0000 & 103.9053 & 0.0203 & 109.7898 & 112.6702 & 1521516.0000 & 4.3879 & FRESH\_MATCHED\_CPU\_R156 \\
+Hepatitis & 0 & 0 & KD\_RCF & fixed & True & 103.8849 & 1.4625 & 0.0010 & 0.0219 & 0.0000 & 105.3703 & 1.4854 & 114.0812 & 117.9262 & 1549881.0000 & 4.3879 & FRESH\_MATCHED\_CPU\_R156 \\
+Hepatitis & 0 & 0 & A & fixed & True & 103.8849 & 1.6720 & 0.0012 & 0.0225 & 0.0000 & 105.5806 & 1.6957 & 114.7904 & 117.9545 & 1550008.0000 & 4.3879 & FRESH\_MATCHED\_CPU\_R156 \\
+Sick & 0 & 0 & LR & LR & False & 0.0000 & 0.0566 & 0.0000 & 0.5652 & 0.0000 & 0.6218 & 0.6218 & 5.8096 & 7.4816 & 4971.0000 & 2.8449 & FRESH\_MATCHED\_CPU\_R156 \\
+Sick & 0 & 0 & XGBoost & XGBoost & False & 0.0000 & 0.1367 & 0.0000 & 0.5280 & 0.0000 & 0.6646 & 0.6646 & 5.4088 & 9.7523 & 395443.0000 & 2.8471 & FRESH\_MATCHED\_CPU\_R156 \\
+Sick & 0 & 0 & Soft Voting & Soft Voting & False & 0.0000 & 0.9707 & 0.0000 & 0.5267 & 0.0000 & 1.4974 & 1.4974 & 26.0258 & 42.0809 & 2875867.0000 & 4.8562 & FRESH\_MATCHED\_CPU\_R156 \\
+Sick & 0 & 0 & Stacking & Stacking & False & 0.0000 & 5.5022 & 0.0000 & 0.5466 & 0.0000 & 6.0487 & 6.0487 & 25.0375 & 41.0227 & 2876175.0000 & 7.0405 & FRESH\_MATCHED\_CPU\_R156 \\
+Sick & 0 & 0 & CBD & CBD & True & 137.0211 & 35.7215 & 0.0000 & 1.1172 & 0.0000 & 173.8598 & 36.8387 & 10.3928 & 29.4448 & 30928.0000 & 12.4587 & FRESH\_MATCHED\_CPU\_R156 \\
+Sick & 0 & 0 & KD & student & True & 137.0211 & 14.6813 & 0.0000 & 0.0242 & 0.0000 & 151.7266 & 14.7055 & 10.5516 & 13.2217 & 73619.0000 & 12.4587 & FRESH\_MATCHED\_CPU\_R156 \\
+Sick & 0 & 0 & ensemble & teacher & True & 137.0211 & 0.0000 & 0.0000 & 0.0230 & 0.0000 & 137.0441 & 0.0230 & 142.9578 & 200.6894 & 6185503.0000 & 12.4587 & FRESH\_MATCHED\_CPU\_R156 \\
+Sick & 0 & 0 & teacher\_only & teacher\_pool:RF & True & 137.0211 & 0.0000 & 0.0000 & 0.0928 & 0.0000 & 137.1140 & 0.0928 & 103.7249 & 145.6684 & 5892403.0000 & 12.4587 & FRESH\_MATCHED\_CPU\_R156 \\
+Sick & 0 & 0 & KD\_RCF & teacher\_pool:RF & True & 137.0211 & 13.9307 & 0.0098 & 0.0762 & 0.0000 & 151.0379 & 14.0167 & 50.4655 & 80.1456 & 5892403.0000 & 12.4587 & FRESH\_MATCHED\_CPU\_R156 \\
+Sick & 0 & 0 & A & rcf & True & 137.0211 & 8.4281 & 0.0087 & 0.0680 & 0.0001 & 145.5260 & 8.5049 & 75.9452 & 116.8931 & 6257685.0000 & 12.4587 & FRESH\_MATCHED\_CPU\_R156 \\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\footnotesize\textit{Directly instruments shared teachers, base/student fit, dynamic fusion head fit, calibration/threshold search, and guarded candidate selection without heuristic splits.}
+\end{table}

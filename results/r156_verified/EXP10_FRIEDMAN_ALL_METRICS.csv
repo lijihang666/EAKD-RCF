@@ -1,0 +1,10 @@
+﻿metric,direction,n_datasets,n_methods,df,friedman_chi2,friedman_p,omnibus_sig_0_05,note
+MCC,higher_is_better,9,20,19,67.32380952380947,2.546892865899287e-07,True,Omnibus Friedman significance does NOT imply pairwise superiority of Final-A after Holm correction
+F1,higher_is_better,9,20,19,59.87619047619046,4.0482588099952415e-06,True,Omnibus Friedman significance does NOT imply pairwise superiority of Final-A after Holm correction
+GMean,higher_is_better,9,20,19,53.37460317460318,4.108974946698084e-05,True,Omnibus Friedman significance does NOT imply pairwise superiority of Final-A after Holm correction
+AP,higher_is_better,9,20,19,84.45396825396824,3.1372501667447767e-10,True,Omnibus Friedman significance does NOT imply pairwise superiority of Final-A after Holm correction
+AUC,higher_is_better,9,20,19,81.93333333333328,8.613797820664666e-10,True,Omnibus Friedman significance does NOT imply pairwise superiority of Final-A after Holm correction
+ECE,lower_is_better,9,20,19,63.38095238095241,1.116242362193333e-06,True,Omnibus Friedman significance does NOT imply pairwise superiority of Final-A after Holm correction
+Brier,lower_is_better,9,20,19,94.13015873015877,6.1008980257808836e-12,True,Omnibus Friedman significance does NOT imply pairwise superiority of Final-A after Holm correction
+NLL,lower_is_better,9,20,19,93.56507936507933,7.698689970754837e-12,True,Omnibus Friedman significance does NOT imply pairwise superiority of Final-A after Holm correction
+BSS,higher_is_better,9,20,19,93.90158730158726,6.703047472197987e-12,True,Omnibus Friedman significance does NOT imply pairwise superiority of Final-A after Holm correction

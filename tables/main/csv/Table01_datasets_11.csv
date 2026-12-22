@@ -1,0 +1,13 @@
+﻿Dataset,Role,Samples (n),Majority (n0),Minority (n1),IR (n0/n1),Features,Protocol,Source
+BCWO,Core (9-DS),699,458,241,1.900414937759336,9,5×5 Outer CV (M12-S),bcwo.csv
+Haberman,Core (9-DS),306,225,81,2.7777777777777777,3,5×5 Outer CV (M12-S),Haberman.data
+Heart,Core (9-DS),303,164,139,1.1798561151079137,13,5×5 Outer CV (M12-S),heart_disease_cleveland.data
+Hepatitis,Core (9-DS),155,123,32,3.84375,19,5×5 Outer CV (M12-S),hepatitis.data
+Mammographic,Core (9-DS),961,516,445,1.1595505617977528,5,5×5 Outer CV (M12-S),mammographic_masses.data
+Pima,Core (9-DS),768,500,268,1.8656716417910448,8,5×5 Outer CV (M12-S),pima.csv
+Sick,Core (9-DS),2800,2629,171,15.374269005847951,29,5×5 Outer CV (M12-S),sick.data
+WDBC,Core (9-DS),569,357,212,1.6839622641509433,30,5×5 Outer CV (M12-S),WDBC.data
+WPBC,Core (9-DS),198,151,47,3.2127659574468086,33,5×5 Outer CV (M12-S),wpbc.data
+Mammography_OpenML,External (2-DS),11183,10923,260,42.011538461538464,6,5×5 Grouped M-A,OpenML ID 310
+Abalone19_KEEL,External (2-DS),4174,4142,32,129.4375,8,5×5 Outer CV (Original),KEEL cod=115 / UCI DOI
+UCI_Abalone_Original_4177,External (2-DS),4177,4145,32,129.53125,8,5×5 Outer CV (Original),KEEL cod=115 / UCI DOI

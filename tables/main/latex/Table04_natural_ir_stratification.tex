@@ -1,0 +1,20 @@
+\begin{table}[htbp]\centering\scriptsize
+\caption{Table 4. Macro-averaged MCC stratified by natural class imbalance ratio (IR) and leave-Sick-out sensitivity.}
+\label{tab:table04_natural_ir_stratification}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Method} & \textbf{IR < 3 (N=6)} & \textbf{3 ≤ IR < 10 (N=2)} & \textbf{IR ≥ 10 (Sick, N=1)} & \textbf{All 9 Datasets} & \textbf{Without Sick (N=8)} \\
+\midrule
+EAKD-RCF & 0.6390 & 0.4175 & 0.8411 & \underline{0.6123} & 0.5836 \\
+Conventional KD + RCF & \underline{0.6414} & \textbf{0.4394} & 0.8404 & \textbf{0.6187} & \textbf{0.5909} \\
+Conventional KD & 0.6343 & 0.4020 & 0.7617 & 0.5968 & 0.5762 \\
+Teacher Ensemble & 0.6357 & 0.4038 & 0.8396 & 0.6068 & 0.5777 \\
+Teacher-only selection & \textbf{0.6417} & 0.4038 & \underline{0.8416} & 0.6111 & 0.5823 \\
+Supervised MLP + RCF & 0.6381 & 0.3828 & \textbf{0.8447} & 0.6043 & 0.5743 \\
+CBD & 0.6223 & 0.4323 & 0.8059 & 0.6005 & 0.5748 \\
+Stacking & 0.6343 & 0.4333 & 0.8311 & 0.6115 & \underline{0.5840} \\
+Soft Voting & 0.6328 & \underline{0.4367} & 0.8219 & 0.6102 & 0.5837 \\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\footnotesize\textit{IR < 3 includes 6 datasets (BCWO, Haberman, Heart, Mammographic, Pima, WDBC); 3 ≤ IR < 10 includes 2 datasets (Hepatitis, WPBC); IR ≥ 10 contains Sick only (N = 1) and does not support broad generalization claims.}
+\end{table}

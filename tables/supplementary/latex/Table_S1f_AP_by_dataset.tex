@@ -1,0 +1,32 @@
+\begin{table}[htbp]\centering\scriptsize
+\caption{Table S1f. Per-dataset AP across the nine core datasets (20 main methods + Conventional KD + RCF control).}
+\label{tab:table_s1f_ap_by_dataset}
+\begin{tabular}{lcccccccccc}
+\toprule
+\textbf{Method} & \textbf{BCWO} & \textbf{Haberman} & \textbf{Heart} & \textbf{Hepatitis} & \textbf{Mammographic} & \textbf{Pima} & \textbf{Sick} & \textbf{WDBC} & \textbf{WPBC} & \textbf{Macro Mean} \\
+\midrule
+Conventional KD + RCF [ctrl] & 0.9856 & 0.4563 & 0.8960 & 0.7200 & 0.8672 & 0.7112 & 0.9421 & 0.9938 & 0.6051 & \textbf{0.7975} \\
+EAKD-RCF & 0.9856 & 0.4679 & 0.8979 & 0.7060 & 0.8647 & 0.7082 & \underline{0.9454} & 0.9938 & 0.6071 & \underline{0.7974} \\
+Stacking & 0.9830 & 0.4607 & 0.8977 & 0.6874 & 0.8695 & \textbf{0.7235} & 0.9353 & \underline{0.9939} & \textbf{0.6163} & 0.7964 \\
+SRW-KD & 0.9878 & 0.4740 & 0.8946 & 0.7326 & \underline{0.8785} & 0.7089 & 0.8907 & 0.9931 & 0.6024 & 0.7958 \\
+CBD & 0.9871 & 0.4481 & 0.8899 & \underline{0.7374} & 0.8772 & 0.7117 & 0.9195 & \textbf{0.9939} & 0.5911 & 0.7951 \\
+Conventional KD & 0.9880 & 0.4603 & 0.8946 & 0.7289 & 0.8770 & 0.7088 & 0.8791 & 0.9935 & 0.5983 & 0.7921 \\
+Soft Voting & 0.9828 & 0.4518 & \underline{0.8982} & 0.6832 & 0.8623 & \underline{0.7214} & 0.9184 & 0.9936 & \underline{0.6115} & 0.7915 \\
+BKD & 0.9882 & 0.4706 & 0.8945 & 0.7332 & 0.8763 & 0.7045 & 0.8808 & 0.9935 & 0.5805 & 0.7913 \\
+CCKD & \textbf{0.9889} & 0.4626 & 0.8951 & \textbf{0.7409} & 0.8777 & 0.7029 & 0.8797 & 0.9935 & 0.5805 & 0.7913 \\
+Yang-ATD-adapted & 0.9866 & 0.4655 & 0.8931 & 0.7231 & 0.8711 & 0.6985 & 0.8694 & 0.9911 & 0.5862 & 0.7872 \\
+CalibKD & 0.9863 & 0.4650 & 0.8908 & 0.7263 & 0.8682 & 0.6921 & 0.8713 & 0.9913 & 0.5857 & 0.7863 \\
+RF & 0.9805 & 0.4132 & 0.8982 & 0.7212 & 0.8265 & 0.7020 & 0.9385 & 0.9886 & 0.5567 & 0.7806 \\
+UMKD-UDD-adapted & 0.9880 & 0.4337 & 0.8819 & 0.6898 & 0.8668 & 0.6741 & 0.8767 & 0.9934 & 0.5815 & 0.7762 \\
+BalancedRF & 0.9776 & 0.4384 & 0.8982 & 0.7112 & 0.8293 & 0.7048 & 0.8717 & 0.9890 & 0.5463 & 0.7741 \\
+XGBoost & 0.9800 & 0.3713 & 0.8816 & 0.6184 & 0.8472 & 0.6882 & \textbf{0.9520} & 0.9917 & 0.5676 & 0.7665 \\
+LR & \underline{0.9885} & \textbf{0.4897} & 0.8947 & 0.6457 & 0.8739 & 0.7208 & 0.6643 & 0.9927 & 0.5598 & 0.7589 \\
+SMOTE + LR & 0.9823 & \underline{0.4818} & \textbf{0.9034} & 0.6853 & \textbf{0.8806} & 0.7207 & 0.6308 & 0.9921 & 0.5244 & 0.7557 \\
+EasyEnsemble & 0.9830 & 0.4654 & 0.8856 & 0.6456 & 0.8720 & 0.7139 & 0.6418 & 0.9923 & 0.5128 & 0.7458 \\
+AdaBoost & 0.9781 & 0.3714 & 0.8318 & 0.6351 & 0.8520 & 0.6744 & 0.7479 & 0.9885 & 0.4643 & 0.7271 \\
+CB-DistillGrad & 0.9707 & 0.3918 & 0.7684 & 0.6068 & 0.8083 & 0.5758 & 0.8376 & 0.9895 & 0.5230 & 0.7191 \\
+RUSBoost & 0.9684 & 0.3777 & 0.8352 & 0.5822 & 0.8416 & 0.6349 & 0.6754 & 0.9861 & 0.3904 & 0.6991 \\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\footnotesize\textit{Values are 25-fold means per dataset and equal-weight macro means across nine datasets. Best (bold) and second-best (underlined) computed from unrounded values.}
+\end{table}

@@ -1,7 +1,11 @@
 # 03 — Frozen Algorithm Definition (Final-A / EAKD-RCF)
 
 - **Configuration Identifier**: `A` (`EAKD-RCF`, Final-A, frozen — NO further hyperparameter search or algorithmic modification permitted)
-- **Frozen Config SHA-256 (`R145_resume_E/FINAL_REVISED_CONFIG.json`)**: `4ada776107dce0f0dab68da7bfa1e708a8c4d38ed71bb0ff953ba63966d725fc`
+- **Frozen Configuration Hash (`FINAL_REVISED_CONFIG.json['configuration_hash']`)**: `6558b7e1e61fe9d8b484ea6aaadc4f035133e04f17fd0b3be5f9ee6cd9f4585a`
+- **Frozen Ablation Bit Definitions (`learning.py` L92–116, `formal_plan.py` L17/40, `selection.py` L160/168)**:
+  - `011` (`T=0`): `T_FIXED = 2.0` (fixed temperature 2.0, vs. frozen `T_INC(H) = 1 + H^2`, $\gamma = 2.0$)
+  - `101` (`R=0`): `REL_FIXED = 0.275` (fixed distillation weight 0.275, vs. fold-level global reliability $\bar{\lambda}$)
+  - `110` (`C=0`): `pool = 'C0'` = `head_else_fixed` (adaptive RCF fusion head when $|D_{\text{val}}| \ge 60$ and both classes exist, else fixed fusion — without multi-candidate pool selection; distinct from Stage-3 always-fixed fusion `fixed`)
 - **Authoritative Source Code**:
   - `R145_resume_E/core.py` (metrics, `sanitize_probabilities(eps=1e-8)`, Platt calibration, threshold search, effective-number weights)
   - `R145_resume_E/splits.py` (5×5 stratified repeated CV, seeds 42–46; Sub/Val 80/20 split; group isolation)

@@ -1,16 +1,23 @@
 # -*- coding: utf-8 -*-
-"""Audit public repository for path/privacy/credential leaks and SHA256 integrity."""
+"""Audit public repository for path/privacy/credential leaks, active numerical/figure consistency, and SHA256 integrity."""
 import re
 import hashlib
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-# Generic leak detectors (constructed dynamically to avoid self-matching)
 PATTERNS = [
-    ("win_drive_path", re.compile(r"[A-Za-z]:\\(?:Users|Anaconda|FESS|Cancer|论文)", re.I)),
+    ("win_drive_path", re.compile(r"[A-Za-z]:[\\/](?:Users|Anaconda|FESS|Cancer|论文)", re.I)),
     ("email_or_phone", re.compile(r"(?<![0-9a-fA-F.])1[3-9]\d{9}(?![0-9a-fA-F.])|@163\.com|@qq\.com", re.I)),
-    ("secret_token", re.compile(r"ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|AIza[A-Za-z0-9_-]{20,}")),
-    ("private_reviewer_file", re.compile(r"REVIEWER_66_EVIDENCE_MATRIX|reviewer_private|Report\.pdf", re.I)),
+    ("secret_token", re.compile(r"ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|AIza[A-Za-z0-9_-]{20,}")),
+    ("private_reviewer_file", re.compile(r"REVIEWER_66_EVIDENCE_MATRIX|REVIEWER_EVIDENCE_UPDATE_66|REVIEWER_FINAL_CLOSURE_MATRIX|reviewer_private|Report\.pdf", re.I)),
+]
+ACTIVE_CONFLICT_PATTERNS = [
+    ("old_pos_7875", re.compile(r"\b7,875\b")),
+    ("old_neg_25920", re.compile(r"\b25,920\b")),
+    ("old_110_fixed", re.compile(r"110,\s*fixed fusion")),
+    ("old_fixed_t1", re.compile(r"Fixed T\s*=\s*1\.0\s*\(011\)")),
+    ("old_fixed_lam050", re.compile(r"Fixed\s*(?:λ|\\lambda)\s*=\s*0\.50\s*\(101\)")),
+    ("old_fig6b_4000_each", re.compile(r"Correct \(n=4,000 sub\.\)")),
 ]
 TEXT_EXTS = {".py", ".md", ".txt", ".json", ".csv", ".tex", ".cff", ".yml", ".yaml"}
 
@@ -24,20 +31,35 @@ def sha256_file(p: Path) -> str:
 
 
 def run_audit():
-    leaks = []
+    leaks, conflicts = [], []
     for p in sorted(REPO_ROOT.rglob("*")):
         if not p.is_file() or p.name == "verify_public_release.py":
             continue
+        rel = p.relative_to(REPO_ROOT).as_posix()
         if p.suffix.lower() in TEXT_EXTS and p.stat().st_size < 15_000_000:
             txt = p.read_text(encoding="utf-8", errors="replace")
             for pname, rx in PATTERNS:
                 m = rx.search(txt)
                 if m:
-                    leaks.append((str(p.relative_to(REPO_ROOT)), pname, m.group(0)[:40]))
-    print(f"Privacy/path leak scan: {len(leaks)} hits")
-    for lk in leaks[:20]:
-        print("  LEAK:", lk)
-    assert len(leaks) == 0, f"Found {len(leaks)} privacy/path leaks!"
+                    leaks.append((rel, pname, m.group(0)[:40]))
+            if not rel.startswith((
+                "historical_audit_superseded/",
+                "results/r156_verified/R1561_NUMERICAL_CORRECTION_AUDIT",
+                "results/r156_verified/EXP01_CONTROLLED_IR_CONFLICT_RESOLUTION",
+            )):
+                for cname, rx in ACTIVE_CONFLICT_PATTERNS:
+                    m = rx.search(txt)
+                    if m:
+                        conflicts.append((rel, cname, m.group(0)))
+
+    # Ensure no dual active main figure directory or pycache pollution
+    assert not (REPO_ROOT / "figures" / "main_nature_refined").exists(), "Duplicate active main_nature_refined directory found!"
+    pycaches = list(REPO_ROOT.rglob("__pycache__"))
+    assert len(pycaches) == 0, f"Found __pycache__ dirs: {pycaches[:5]}"
+
+    print(f"Privacy/path leak scan: {len(leaks)} hits | Active numerical/figure conflict scan: {len(conflicts)} hits")
+    assert len(leaks) == 0, f"Found leaks: {leaks[:10]}"
+    assert len(conflicts) == 0, f"Found active conflicts: {conflicts[:10]}"
 
     sha_file = REPO_ROOT / "SHA256SUMS.txt"
     if sha_file.exists():

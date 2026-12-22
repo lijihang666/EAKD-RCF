@@ -1,0 +1,10 @@
+﻿experiment_block,expected_count,verified_count,source_path,scope,per_sample_verified
+Core_9DS_Method_Folds,9225,9225,R145_resume_E/formal/*.gz & R153 formal/folds.csv,9 datasets x 5x5 folds x 41 configs,True
+Core_9DS_Teachers,225,225,R145_resume_E/formal/*/teacher.gz,9 datasets x 5x5 folds,True
+Core_9DS_Predictions,1385595,1385595,R153 formal/folds.csv,"Per-sample outer-test predictions across 9,225 evals",True
+Supplement_Valid_Tasks,1310,1310,R145_resume_E/supplement/*.gz,"Controlled IR (100), Noise/Degrade, Protocol, Sensitivity",True
+External_Mammography_Method_Folds,675,675,R154_1 checkpoints/Mammography_OpenML,M-A 5x5 x 27 methods,True
+External_Mammography_Teachers,25,25,R154_1 checkpoints/Mammography_OpenML/*/teacher.gz,M-A 5x5 teachers,True
+External_Abalone19_Method_Folds,675,675,R145_resume_E/external & R154_1,Original 5x5 x 27 methods,True
+External_Abalone19_Teachers,25,25,R145_resume_E/external/*/teacher.gz,Original 5x5 teachers,True
+External_Total_Predictions,2073195,2073195,R154_1 09_EXTERNAL_PREDICTIONS.csv.gz,"Mammography 1,509,705 + Abalone19 563,490",True

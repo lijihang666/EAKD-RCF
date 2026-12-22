@@ -1,0 +1,20 @@
+\begin{table}[htbp]\centering\scriptsize
+\caption{Table S7. Teacher degradation robustness across 5\%, 10\%, and 20\% rates using QA-verified corrected tasks (119 verified per-sample label changes).}
+\label{tab:table_s7_teacher_degradation_corrected}
+\begin{tabular}{lccccccccccc}
+\toprule
+\textbf{Degrade Rate} & \textbf{Method} & \textbf{Folds} & \textbf{MCC} & \textbf{MCC SD} & \textbf{F1} & \textbf{GMean} & \textbf{AP} & \textbf{AUC} & \textbf{Brier} & \textbf{Brier1} & \textbf{NLL} \\
+\midrule
+5\% & EAKD-RCF & 20 & 0.8944 & 0.0620 & 0.9067 & 0.9413 & 0.9720 & 0.9945 & 0.0163 & 0.0766 & 0.0620 \\
+5\% & Conventional KD + RCF & 20 & 0.9016 & 0.0678 & 0.9131 & 0.9438 & 0.9716 & 0.9950 & 0.0158 & 0.0780 & 0.0585 \\
+5\% & REL\_FIXED & 20 & 0.9011 & 0.0658 & 0.9120 & 0.9416 & 0.9725 & 0.9945 & 0.0156 & 0.0761 & 0.0592 \\
+10\% & EAKD-RCF & 20 & 0.8930 & 0.0690 & 0.9062 & 0.9439 & 0.9721 & 0.9945 & 0.0163 & 0.0769 & 0.0623 \\
+10\% & Conventional KD + RCF & 20 & 0.9014 & 0.0651 & 0.9135 & 0.9446 & 0.9709 & 0.9943 & 0.0170 & 0.0807 & 0.0629 \\
+10\% & REL\_FIXED & 20 & 0.8941 & 0.0637 & 0.9069 & 0.9408 & 0.9722 & 0.9938 & 0.0161 & 0.0760 & 0.0610 \\
+20\% & EAKD-RCF & 20 & 0.8915 & 0.0627 & 0.9069 & 0.9426 & 0.9710 & 0.9941 & 0.0168 & 0.0764 & 0.0620 \\
+20\% & Conventional KD + RCF & 20 & 0.8931 & 0.0600 & 0.9078 & 0.9388 & 0.9726 & 0.9943 & 0.0167 & 0.0761 & 0.0626 \\
+20\% & REL\_FIXED & 20 & 0.8973 & 0.0668 & 0.9105 & 0.9474 & 0.9711 & 0.9936 & 0.0161 & 0.0767 & 0.0605 \\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\footnotesize\textit{Uses R145\_final\_QA / R153 verified 60 corrected KD + RCF tasks (119 per-sample label changes) across A, KD\_RCF, and REL\_FIXED (10\%: A=0.8930, KD\_RCF=0.9014; 20\%: A=0.8915, KD\_RCF=0.8931, REL\_FIXED=0.8973).}
+\end{table}

@@ -1,0 +1,24 @@
+\begin{table}[htbp]\centering\scriptsize
+\caption{Table 3. Stage-wise progression, matched attribution controls, and single-factor ablation across nine core datasets.}
+\label{tab:table03_stages_attribution_ablation}
+\begin{tabular}{lcccccccccc}
+\toprule
+\textbf{Group} & \textbf{Configuration} & \textbf{MCC} & \textbf{F1} & \textbf{GMean} & \textbf{AP} & \textbf{AUC} & \textbf{ECE} & \textbf{Brier} & \textbf{NLL} & \textbf{BSS} \\
+\midrule
+Stage-wise & Supervised MLP (Stage 1) & 0.5635 & 0.6869 & 0.7501 & 0.7467 & 0.8509 & 0.0816 & 0.1160 & 0.3970 & 0.4172 \\
+Stage-wise & EAKD student (Stage 2) & 0.5854 & 0.6945 & 0.7575 & 0.7772 & 0.8689 & 0.0810 & 0.1080 & 0.3408 & 0.4554 \\
+Stage-wise & EAKD + Fixed fusion (Stage 3) & 0.5968 & 0.7009 & 0.7648 & 0.7875 & 0.8740 & 0.0821 & 0.1054 & 0.3322 & 0.4702 \\
+Stage-wise & EAKD-RCF / Final-A (Stage 4) & \underline{0.6123} & 0.7178 & 0.7809 & \underline{0.7974} & \textbf{0.8791} & 0.0793 & 0.1037 & 0.3290 & \underline{0.4810} \\
+Attribution control & Conventional KD & 0.5968 & 0.7018 & 0.7706 & 0.7921 & \underline{0.8788} & \underline{0.0767} & \textbf{0.1030} & \textbf{0.3268} & 0.4758 \\
+Attribution control & Teacher Ensemble & 0.6068 & 0.7153 & 0.7772 & 0.7934 & 0.8762 & 0.0776 & 0.1037 & \underline{0.3274} & 0.4788 \\
+Attribution control & Teacher-only selection & 0.6111 & 0.7174 & 0.7815 & 0.7924 & 0.8748 & 0.0778 & 0.1048 & 0.3319 & 0.4748 \\
+Attribution control & Supervised MLP + RCF & 0.6043 & 0.7123 & 0.7762 & 0.7935 & 0.8747 & \textbf{0.0751} & 0.1060 & 0.3365 & 0.4683 \\
+Attribution control & Conventional KD + RCF & \textbf{0.6187} & \textbf{0.7229} & \textbf{0.7857} & \textbf{0.7975} & 0.8781 & 0.0769 & 0.1037 & 0.3290 & \textbf{0.4810} \\
+Single-factor removal & w/o Dynamic T (011, T\_FIXED = 2.0) & 0.6034 & 0.7094 & 0.7721 & 0.7940 & 0.8770 & 0.0785 & 0.1037 & 0.3289 & 0.4804 \\
+Single-factor removal & w/o Global Reliability (101, REL\_FIXED = 0.275) & 0.6045 & 0.7138 & 0.7783 & 0.7967 & 0.8781 & 0.0798 & 0.1040 & 0.3302 & 0.4787 \\
+Single-factor removal & w/o Candidate-Pool Selection (110, C0: head\_else\_fixed) & 0.6020 & 0.7042 & 0.7670 & 0.7921 & 0.8764 & 0.0807 & 0.1042 & 0.3286 & 0.4781 \\
+Single-factor removal & w/o Brier Regularization (noBrier) & 0.6095 & \underline{0.7184} & \underline{0.7834} & 0.7958 & 0.8787 & 0.0797 & \underline{0.1037} & 0.3295 & 0.4807 \\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\footnotesize\textit{Stage-wise changes reflect sequential descriptive increments rather than independent causal shares. Frozen code definitions (learning.py \& formal\_plan.py): 011 uses T\_FIXED = 2.0; 101 uses REL\_FIXED = 0.275; 110 uses C0 = head\_else\_fixed (dynamic RCF fusion head when |Val| >= 60 and both classes exist, else fixed fusion — distinct from Stage-3 always-fixed fusion at 0.5968). For noBrier: A - noBrier = +0.0028 MCC (removing Brier = -0.0028), -0.0006 F1, -0.0025 GMean, and +0.000013 Brier (noBrier = 0.103679 marginally lower than A = 0.103692). Conventional KD + RCF (MCC = 0.6187) exceeds EAKD-RCF (0.6123) and is retained transparently.}
+\end{table}
