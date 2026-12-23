@@ -80,13 +80,14 @@ def run_audit():
 
     sha_file = REPO_ROOT / "SHA256SUMS.txt"
     if sha_file.exists():
+        actual_paths = {p.relative_to(REPO_ROOT).as_posix() for p in REPO_ROOT.rglob("*") if p.is_file()}
         lines = [l.strip() for l in sha_file.read_text(encoding="utf-8").splitlines() if l.strip()]
         checked = 0
         for ln in lines:
             h_exp, rel = ln.split("  ", 1)
             assert rel != "SHA256SUMS.txt", "SHA256SUMS.txt must NOT list itself!"
+            assert rel in actual_paths, f"Missing or case-mismatched file in SHA256SUMS: {rel}"
             fp = REPO_ROOT / rel
-            assert fp.exists(), f"Missing file in SHA256SUMS: {rel}"
             assert sha256_file(fp) == h_exp, f"SHA256 mismatch: {rel}"
             checked += 1
         print(f"SHA256SUMS.txt verification PASSED ({checked} files, non-self-referential)")

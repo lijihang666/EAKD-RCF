@@ -63,11 +63,11 @@ If no alternative satisfies both gates, the fixed fusion anchor `fixed` is retai
 ## Supplementary Methods S3. Software Environment and Reproducibility
 
 - **Public Code Repository**: https://github.com/lijihang666/EAKD-RCF
-- **Current Submission-Aligned Release Tag**: `v1.5.7-submission` (synchronizes final *Scientific Reports* main figures, all 19 supplementary figures including restored 13-group `Fig. S7b`, all 37 cleaned supplementary tables, and documentation while leaving the frozen algorithm, configurations, and formal experimental results 100% unchanged).
+- **Current Submission-Aligned Release Tag**: `v1.5.7-submission.1` (synchronizes final *Scientific Reports* main figures, all 19 supplementary figures including restored 13-group `Fig. S7b`, all 37 cleaned supplementary tables, and documentation while leaving the frozen algorithm, configurations, and formal experimental results 100% unchanged).
 - **Prior Verified Archive Snapshot (Preserved Untouched)**:
   - Original submission baseline: `main` / tag `v1.0.0-scirep-submission` (`4e22e480cab3db8c80fe5db358139acc7bcd89fb`).
   - Prior revision release: `v1.5.6.2-revision.1` (annotated tag `a67c203e58f6a29273108a6fb08f0267ddcc0bd8`, commit `c4603e2e6927cdd7771b8ffd3dd71888d8f81f48`, Zenodo Version DOI https://doi.org/10.5281/zenodo.25532297).
-- **Permanent Zenodo Concept DOI (Resolves to Latest Version)**: https://doi.org/10.5281/zenodo.25532296 (the version-specific Zenodo DOI for `v1.5.7-submission` is minted automatically by Zenodo upon release publication under this Concept DOI).
+- **Permanent Zenodo Concept DOI (Resolves to Latest Version)**: https://doi.org/10.5281/zenodo.25532296 (the version-specific Zenodo DOI for `v1.5.7-submission.1` is minted automatically by Zenodo upon release publication under this Concept DOI).
 - **Frozen Configuration Integrity Hashes (Distinct Objects)**:
   - Logical configuration `seal()` SHA-256 (`FINAL_REVISED_CONFIG.json` canonical payload): `6558b7e1e61fe9d8b484ea6aaadc4f035133e04f17fd0b3be5f9ee6cd9f4585a`.
   - File-byte SHA-256 (`configs/formal_main_experiment.json`): `22f25ed7309472f4ee6fef3913a0047f729a25a17a9fb048afa30dde5d934495`.

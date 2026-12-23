@@ -2,9 +2,9 @@
 
 Official reproducible codebase, verified experimental results, statistical analysis scripts, and publication-grade figures & tables for:
 
-> **Entropy-driven adaptive knowledge distillation with reliable candidate fusion and selection for imbalanced binary classification** (*Scientific Reports* final submission-aligned release **`v1.5.7-submission`**).
+> **Entropy-driven adaptive knowledge distillation with reliable candidate fusion and selection for imbalanced binary classification** (*Scientific Reports* final submission-aligned release **`v1.5.7-submission.1`**).
 
-> **Release Scope Notice**: Release **`v1.5.7-submission`** synchronizes all final submission figures (Main Figs. 1–8 and Supplementary Figs. S1–S18 incl. S2a/S2b and restored 13-group Fig. S7b), cleaned supplementary tables (37 formal tables + 2 methods tables), plotting scripts, and reproducibility documentation with the revised *Scientific Reports* submission. **The frozen EAKD-RCF algorithm (`src/frozen_core/`), frozen experimental configurations (`configs/`), formal predictions, and numerical experimental results remain 100% unchanged** from `v1.5.6.2-revision.1` (`10.5281/zenodo.25532297`); no models were retrained or re-optimized.
+> **Release Scope Notice**: Release **`v1.5.7-submission.1`** synchronizes all final submission figures (Main Figs. 1–8 and Supplementary Figs. S1–S18 incl. S2a/S2b and restored 13-group Fig. S7b), cleaned supplementary tables (37 formal tables + 2 methods tables), plotting scripts, and reproducibility documentation with the revised *Scientific Reports* submission. **The frozen EAKD-RCF algorithm (`src/frozen_core/`), frozen experimental configurations (`configs/`), formal predictions, and numerical experimental results remain 100% unchanged** from `v1.5.6.2-revision.1` (`10.5281/zenodo.25532297`); no models were retrained or re-optimized.
 
 ---
 
@@ -166,5 +166,5 @@ This repository publicly archives:
 - **Archival Release Lineage (All Historical Versions Permanently Preserved)**:
   - `main` / `v1.0.0-scirep-submission`: Original submission baseline (`f74ee431` / tag `4e22e480`, untouched).
   - `revision/r156-2-final-manuscript-release` / `v1.5.6.2-revision.1`: Prior revision snapshot (`c4603e2e` / tag `a67c203e`, Zenodo Version DOI `10.5281/zenodo.25532297`, preserved untouched).
-  - **`revision/r157-1-final-submission` / `v1.5.7-submission`** *(current release)*: Final *Scientific Reports* figure, table, source-data, and documentation synchronization release.
+  - **`revision/r157-1-final-submission` / `v1.5.7-submission.1`** *(current release)*: Final *Scientific Reports* figure, table, source-data, and documentation synchronization release.
   - **Permanent Zenodo Concept DOI (All Versions)**: https://doi.org/10.5281/zenodo.25532296 (automatically resolves to the latest archived version).
