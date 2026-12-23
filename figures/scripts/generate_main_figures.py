@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent.parent
 DATA_DIR = REPO_ROOT / "figures" / "source_data"
 RES_DIR = REPO_ROOT / "results" / "r156_verified"
-DEFAULT_OUT = REPO_ROOT / "figures" / "main"
+DEFAULT_OUT = REPO_ROOT / "_repro_figures" / "main"
 sys.path.insert(0, str(HERE))
 
 from nature_style import (
@@ -336,16 +336,9 @@ def make_fig5(out_dir: Path):
 
 
 def make_fig6(out_dir: Path):
-    """
-    Fig. 6 (R1.5.6.2 Corrected):
-      - Panel a: 5 entropy bins (108,130 total OOF records; [0, 0.2) errors = 139) + real mean_T.
-      - Panel b: Exact 4,000-record subsample (3,637 correct, 363 incorrect); legend uses
-        'Correct prediction', 'Incorrect prediction', and 'Theoretical entropy curve'
-        positioned cleanly outside below Panel b so ZERO scatter dots or curves are occluded!
-    """
-    apply_nature_style()
+    """Generate publication-grade Times New Roman Fig. 6 (108,130 OOF records; 4,000-record subsample = 3,637 correct + 363 incorrect)."""
+    from matplotlib.gridspec import GridSpec
     b5 = pd.read_csv(DATA_DIR / "Fig06a_five_entropy_bins.csv")
-    b50 = pd.read_csv(DATA_DIR / "Fig06b_empirical_50bin_means.csv")
     oof_sub = pd.read_csv(DATA_DIR / "Fig06b_real_oof_scatter_subsample_seed2026.csv")
 
     tot_n = int(b5["n_records"].sum())
@@ -355,132 +348,106 @@ def make_fig6(out_dir: Path):
 
     cor = oof_sub[oof_sub["correct"] == 1]
     inc = oof_sub[oof_sub["correct"] == 0]
-    n_sub_tot, n_sub_cor, n_sub_inc = len(oof_sub), len(cor), len(inc)
-    assert (n_sub_tot, n_sub_cor, n_sub_inc) == (4000, 3637, 363), (
-        f"Fig. 6b subsample mismatch: {(n_sub_tot, n_sub_cor, n_sub_inc)}"
-    )
+    n_tot, n_cor, n_inc = len(oof_sub), len(cor), len(inc)
+    assert (n_tot, n_cor, n_inc) == (4000, 3637, 363)
 
-    fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=mm_figsize(DOUBLE_COL_MM, 80.0),
-        gridspec_kw={"width_ratios": [1.10, 1.0], "wspace": 0.54},
-    )
+    plt.rcParams.update({
+        "font.family": "Times New Roman",
+        "mathtext.fontset": "stix",
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
+        "svg.fonttype": "none",
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "axes.linewidth": 0.8,
+        "axes.edgecolor": "#222222",
+    })
 
-    # --- Panel a ---
-    style_nature_ax(ax1, grid_axis="y", right_spine=False)
+    fig = plt.figure(figsize=(7.09, 3.35), facecolor="#FFFFFF")
+    gs = GridSpec(1, 2, figure=fig, width_ratios=[1.05, 1.0], wspace=0.36, left=0.08, right=0.97, top=0.90, bottom=0.25)
+    ax_a = fig.add_subplot(gs[0, 0])
+    ax_b = fig.add_subplot(gs[0, 1])
+
     x = np.arange(len(b5))
+    bar_cols = ["#FADBD8", "#F5B7B1", "#F1948A", "#EC7063", "#E64B35"]
     err_pct = b5["error_rate_pct"].to_numpy(dtype=float)
-    cnt = b5["n_records"].to_numpy(dtype=int)
-    coral_grad = ["#FADBD8", "#F5B7B1", "#F1948A", "#EC7063", "#E64B35"]
+    ax_a.grid(axis="y", color="#E5E9F0", ls="--", lw=0.5, zorder=0)
+    ax_a.bar(x, err_pct, width=0.58, color=bar_cols, edgecolor="#333333", lw=0.6, zorder=2)
+    for xi, ep in zip(x, err_pct):
+        ax_a.text(xi, ep + 0.9, f"{ep:.2f}%", ha="center", va="bottom", fontsize=7.6, color="#8B1E13", fontweight="bold")
+    ax_a.set_xticks(x)
+    ax_a.set_xticklabels([f"{b}\nn={int(n):,}" for b, n in zip(b5["entropy_bin"], b5["n_records"])], fontsize=7.2)
+    ax_a.set_ylim(0, 46)
+    ax_a.set_ylabel("Teacher error rate (%)", fontsize=8.8, color="#8B1E13")
+    ax_a.set_xlabel("Normalized teacher entropy bin, H", fontsize=8.6)
+    ax_a.set_title(f"Total OOF records: n = {tot_n:,}", fontsize=8.2, color="#333333", pad=5)
 
-    ax1.bar(x, err_pct, width=0.58, color=coral_grad, edgecolor="#222222", lw=0.6, zorder=3)
-    for xi, (ev, nv) in enumerate(zip(err_pct, cnt)):
-        ax1.text(xi, ev + 1.0, f"{ev:.2f}%", ha="center", va="bottom", fontsize=7.3,
-                 fontweight="bold" if xi in (0, 4) else "normal", color="#991B1B")
+    ax_a2 = ax_a.twinx()
+    ax_a2.spines["top"].set_visible(False)
+    ax_a2.spines["right"].set_visible(True)
+    ax_a2.spines["right"].set_color("#3C5488")
+    ax_a2.spines["right"].set_linewidth(0.8)
+    temps = b5["mean_T"].to_numpy(dtype=float)
+    ax_a2.plot(x, temps, color="#3C5488", lw=1.6, marker="o", markersize=4.5, zorder=5)
+    for xi, tv in zip(x, temps):
+        if xi == 4:
+            ax_a2.text(xi - 0.35, tv, f"{tv:.2f}", ha="right", va="center", fontsize=7.4, color="#3C5488", fontweight="bold")
+        else:
+            ax_a2.text(xi, tv + 0.04, f"{tv:.2f}", ha="center", va="bottom", fontsize=7.4, color="#3C5488", fontweight="bold")
+    ax_a2.set_ylim(0.90, 2.08)
+    ax_a2.set_ylabel(r"Mean distillation temperature, $T_i$", fontsize=8.6, color="#3C5488")
+    ax_a2.tick_params(axis="y", colors="#3C5488", labelsize=7.8)
+    ax_a.tick_params(axis="y", labelsize=7.8)
+    ax_a.text(0.5, -0.34, "(a) Error rate and temperature across entropy intervals", transform=ax_a.transAxes,
+              ha="center", va="top", fontsize=8.8, color="#111111")
 
-    ax1.set_xticks(x)
-    ax1.set_xticklabels([f"{eb}\nn={int(n):,}" for eb, n in zip(b5["entropy_bin"], cnt)], fontsize=6.5)
-    ax1.set_ylim(0, 46.5)
-    ax1.set_xlabel("Normalized teacher entropy bin, H")
-    ax1.set_ylabel("Teacher error rate (%)", color="#991B1B")
-    ax1.tick_params(axis="y", colors="#991B1B")
-
-    if "mean_T" in b5.columns:
-        ax1_r = ax1.twinx()
-        ax1_r.spines["top"].set_visible(False)
-        ax1_r.spines["left"].set_visible(False)
-        ax1_r.spines["bottom"].set_visible(False)
-        ax1_r.spines["right"].set_color("#3C5488")
-        ax1_r.spines["right"].set_linewidth(0.8)
-        ax1_r.grid(False)
-        t_vals = b5["mean_T"].to_numpy(dtype=float)
-        ax1_r.plot(x, t_vals, color="#3C5488", lw=1.6, marker="o", markersize=5.2,
-                   markerfacecolor="#3C5488", markeredgecolor="#FFFFFF", markeredgewidth=0.7, zorder=6)
-        for xi, tv in enumerate(t_vals):
-            if xi < 3:
-                ax1_r.annotate(f"{tv:.2f}", (xi, tv), xytext=(0, 7), textcoords="offset points",
-                               ha="center", fontsize=6.7, color="#3C5488", fontweight="bold")
-            elif xi == 3:
-                ax1_r.annotate(f"{tv:.2f}", (xi, tv), xytext=(-5, 7), textcoords="offset points",
-                               ha="right", fontsize=6.7, color="#3C5488", fontweight="bold")
-            else:
-                ax1_r.annotate(
-                    f"{tv:.2f}", (xi, tv), xytext=(-14, -4), textcoords="offset points",
-                    ha="right", va="top", fontsize=6.7, color="#3C5488", fontweight="bold",
-                    bbox=dict(boxstyle="round,pad=0.12", fc="#FFFFFF", ec="none", alpha=0.92),
-                )
-        ax1_r.set_ylim(0.90, 2.08)
-        ax1_r.set_ylabel(r"Mean distillation temperature, $T_i$", color="#3C5488", labelpad=5)
-        ax1_r.tick_params(axis="y", colors="#3C5488", direction="out", length=3.0, width=0.8)
-
-    ax1.set_title(f"Total OOF records: n = {tot_n:,}", fontsize=7.6, color="#4A5568", loc="right", pad=4)
-    add_panel_label(ax1, "a", x=-0.16, y=1.05)
-
-    # --- Panel b (R1.5.6.2 corrected counts + zero-occlusion legend below axis!) ---
-    style_nature_ax(ax2, grid_axis="both")
-    ax2.scatter(cor["H"], cor["r_i"], s=7.0, color="#3C5488", alpha=0.28, edgecolors="none",
-                label="Correct prediction", rasterized=True, zorder=3)
-    ax2.scatter(inc["H"], inc["r_i"], s=9.5, color="#E64B35", alpha=0.45, edgecolors="none",
-                label="Incorrect prediction", rasterized=True, zorder=4)
-
+    ax_b.grid(True, color="#E5E9F0", ls="--", lw=0.5, zorder=0)
+    ax_b.axhline(0.5, color="#AAAAAA", ls=":", lw=0.8, zorder=1)
+    ax_b.text(0.98, 0.515, "r = 0.5", ha="right", va="bottom", fontsize=7.3, color="#777777")
+    ax_b.scatter(cor["H"], cor["r_i"], s=7, alpha=0.30, color="#3C5488", edgecolors="none",
+                 label=f"Correct prediction (n = {n_cor:,})", zorder=3)
+    ax_b.scatter(inc["H"], inc["r_i"], s=9, alpha=0.45, color="#E64B35", edgecolors="none",
+                 label=f"Incorrect prediction (n = {n_inc:,})", zorder=4)
     r_grid = np.linspace(1e-4, 1.0 - 1e-4, 500)
-    h_theo = -(r_grid * np.log2(r_grid) + (1.0 - r_grid) * np.log2(1.0 - r_grid))
-    ax2.plot(h_theo, r_grid, color="#1A1A1A", lw=1.2, ls="--", label="Theoretical entropy curve", zorder=5)
-    ax2.axhline(0.5, color="#94A3B8", lw=0.85, ls=":", zorder=2)
-    ax2.text(0.98, 0.515, "r = 0.5", ha="right", va="bottom", fontsize=7.0, color="#64748B")
+    h_grid = -(r_grid * np.log2(r_grid) + (1.0 - r_grid) * np.log2(1.0 - r_grid))
+    ax_b.plot(h_grid, r_grid, color="#111111", ls="--", lw=1.1, label="Theoretical entropy curve H(r)", zorder=5)
 
-    zx0, zx1, zy0, zy1 = 0.0, 0.35, 0.0, 0.15
-    ax2.add_patch(Rectangle((zx0, zy0), zx1 - zx0, zy1 - zy0,
-                            facecolor="#FDF2F0", edgecolor="#E64B35", lw=0.8, ls="--", zorder=2))
+    ax_in = ax_b.inset_axes([0.14, 0.36, 0.45, 0.38])
+    ax_in.set_facecolor("#FFFFFF")
+    for sp in ax_in.spines.values():
+        sp.set_visible(True)
+        sp.set_edgecolor("#C0392B")
+        sp.set_linewidth(0.75)
+    ax_in.scatter(inc["H"], inc["r_i"], s=10, alpha=0.55, color="#E64B35", edgecolors="none", zorder=4)
+    r_lo = np.linspace(1e-4, 0.15, 200)
+    h_lo = -(r_lo * np.log2(r_lo) + (1.0 - r_lo) * np.log2(1.0 - r_lo))
+    ax_in.plot(h_lo, r_lo, color="#111111", ls="--", lw=0.9, zorder=3)
+    ax_in.axvline(0.2, color="#E64B35", ls=":", lw=0.7, zorder=2)
+    ax_in.set_xlim(0.0, 0.35)
+    ax_in.set_ylim(0.0, 0.15)
+    ax_in.tick_params(labelsize=6.6, length=2.0)
+    ax_in.set_title("Low-entropy error zoom", fontsize=7.3, color="#A93226", pad=2)
+    ax_in.text(0.50, 0.86, f"Confident errors\nin [0, 0.2): {low_err}", transform=ax_in.transAxes,
+               ha="center", va="top", fontsize=6.7, color="#A93226",
+               bbox=dict(boxstyle="round,pad=0.18", fc="#FDF2F0", ec="#E6B0AA", lw=0.5))
+    ax_b.indicate_inset_zoom(ax_in, edgecolor="#C0392B", lw=0.7, ls="--")
 
-    axins = ax2.inset_axes([0.145, 0.34, 0.455, 0.36])
-    style_nature_ax(axins, grid_axis="both")
-    for sp in ("top", "right", "left", "bottom"):
-        axins.spines[sp].set_visible(True)
-        axins.spines[sp].set_color("#E64B35")
-        axins.spines[sp].set_linewidth(0.7)
-    axins.set_facecolor("#FFFDFC")
+    ax_b.set_xlim(-0.02, 1.02)
+    ax_b.set_ylim(-0.02, 1.04)
+    ax_b.set_xlabel("Normalized predictive entropy, H", fontsize=8.6)
+    ax_b.set_ylabel(r"True-class reliability, $r_i$", fontsize=8.6)
+    ax_b.set_title(f"Subsample: n = {n_tot:,} ({n_cor:,} correct, {n_inc:,} incorrect)", fontsize=8.0, color="#333333", pad=5)
+    ax_b.tick_params(labelsize=7.8)
+    ax_b.legend(loc="upper center", bbox_to_anchor=(0.48, -0.44), ncol=2, frameon=False, fontsize=7.2, markerscale=1.4)
+    ax_b.text(0.5, -0.34, "(b) Predictive entropy vs. true-class reliability", transform=ax_b.transAxes,
+              ha="center", va="top", fontsize=8.8, color="#111111")
 
-    mask_lo = r_grid <= 0.16
-    axins.plot(h_theo[mask_lo], r_grid[mask_lo], color="#1A1A1A", lw=1.0, ls="--", zorder=3)
-    inc_z = inc[(inc["H"] <= zx1) & (inc["r_i"] <= zy1)]
-    axins.scatter(inc_z["H"], inc_z["r_i"], s=14, color="#E64B35", alpha=0.65, edgecolor="#FFFFFF", lw=0.35, zorder=5)
-    b50_z = b50[(b50["mean_H"] <= zx1) & (b50["mean_r"] <= zy1)]
-    axins.scatter(b50_z["mean_H"], b50_z["mean_r"], s=18, color="#6A4C93", marker="D", edgecolor="#FFFFFF", lw=0.4, zorder=6)
-    axins.axvline(0.20, color="#E64B35", lw=0.7, ls=":", zorder=2)
-    axins.text(0.015, 0.125, f"Confident errors\nin [0, 0.2): {low_err}", fontsize=6.3, fontweight="bold",
-               color="#B91C1C", ha="left", va="top",
-               bbox=dict(boxstyle="round,pad=0.16", fc="#FFFFFF", ec="#F5B7B1", lw=0.5, alpha=0.95))
-    axins.set_xlim(zx0, zx1)
-    axins.set_ylim(zy0, zy1)
-    axins.set_xticks([0.0, 0.1, 0.2, 0.3])
-    axins.set_yticks([0.00, 0.05, 0.10, 0.15])
-    axins.tick_params(labelsize=6.0, length=2.0, pad=1.5)
-    axins.set_title("Low-entropy error zoom", fontsize=6.7, fontweight="bold", color="#B91C1C", pad=2.0)
-
-    ax2.plot([zx0, 0.132], [zy1, 0.335], color="#E64B35", lw=0.6, ls=":", zorder=3)
-    ax2.plot([zx1, 0.610], [zy1, 0.335], color="#E64B35", lw=0.6, ls=":", zorder=3)
-
-    ax2.set_xlim(-0.02, 1.03)
-    ax2.set_ylim(-0.02, 1.04)
-    ax2.set_xlabel("Normalized predictive entropy, H")
-    ax2.set_ylabel(r"True-class reliability, $r_i$")
-    ax2.set_title(f"Subsample: n = {n_sub_tot:,} ({n_sub_cor:,} correct, {n_sub_inc:,} incorrect)",
-                  fontsize=7.0, color="#4A5568", loc="right", pad=4)
-
-    # Legend placed cleanly below Panel b (ZERO occlusion of any scatter point or curve!)
-    leg_handles = [
-        Line2D([0], [0], marker="o", color="w", markerfacecolor="#3C5488", markersize=5.0, alpha=0.75, label="Correct prediction"),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor="#E64B35", markersize=5.0, alpha=0.85, label="Incorrect prediction"),
-        Line2D([0], [0], color="#1A1A1A", lw=1.2, ls="--", label="Theoretical entropy curve"),
-    ]
-    ax2.legend(
-        handles=leg_handles, loc="upper center", bbox_to_anchor=(0.48, -0.22),
-        ncol=2, fontsize=6.6, handletextpad=0.35, columnspacing=0.85, borderpad=0.32, frameon=True,
-    )
-    add_panel_label(ax2, "b", x=-0.16, y=1.05)
-
-    save_nature_figure(fig, out_dir / "Fig06_entropy_and_teacher_reliability")
-
+    for ext in ("png", "pdf", "svg"):
+        kw = {"bbox_inches": "tight", "pad_inches": 0.06, "facecolor": "#FFFFFF"}
+        if ext == "png":
+            kw["dpi"] = 600
+        fig.savefig(out_dir / f"Fig06_entropy_and_teacher_reliability.{ext}", **kw)
+    plt.close(fig)
 
 def make_fig7(out_dir: Path):
     apply_nature_style()
@@ -687,7 +654,7 @@ def make_contact_sheet(out_dir: Path):
     axes_flat[5].axis("off")
     axes_flat[5].text(
         0.5, 0.5,
-        "EAKD-RCF (Final-A) R1.5.6.2 Release\nMain Experimental Figures (Fig. 4 – Fig. 8)\n\n"
+        "EAKD-RCF (Final-A) v1.5.7-submission Base Repro\nMain Experimental Figures (Fig. 4 – Fig. 8)\n\n"
         "• Width: 180 mm (double-column)\n"
         "• Font: Arial (editable PDF type 42 / SVG none)\n"
         "• Palette: Unified NPG Semantic\n"

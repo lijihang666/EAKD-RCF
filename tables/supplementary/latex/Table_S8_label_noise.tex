@@ -1,20 +1,19 @@
 \begin{table}[htbp]\centering\scriptsize
-\caption{Table S8. Training-side label-noise robustness across 5\%, 10\%, and 20\% flip rates.}
+\caption{Table S8 label noise}
 \label{tab:table_s8_label_noise}
 \begin{tabular}{lccccccccccc}
 \toprule
-\textbf{Noise Rate} & \textbf{Method} & \textbf{Folds} & \textbf{MCC} & \textbf{MCC SD} & \textbf{F1} & \textbf{GMean} & \textbf{AP} & \textbf{AUC} & \textbf{Brier} & \textbf{Brier1} & \textbf{NLL} \\
+\textbf{Noise rate} & \textbf{Method} & \textbf{Folds} & \textbf{MCC} & \textbf{MCC SD} & \textbf{F1-score} & \textbf{G-Mean} & \textbf{AP} & \textbf{AUC} & \textbf{Brier} & \textbf{BS1} & \textbf{NLL (nats)} \\
 \midrule
-5\% & EAKD-RCF & 20 & 0.8789 & 0.0653 & 0.8942 & 0.9280 & 0.9655 & 0.9935 & 0.0189 & 0.0991 & 0.0698 \\
-5\% & Conventional KD + RCF & 20 & 0.8773 & 0.0694 & 0.8923 & 0.9290 & 0.9635 & 0.9930 & 0.0190 & 0.0975 & 0.0724 \\
-5\% & REL\_FIXED & 20 & 0.8700 & 0.0609 & 0.8880 & 0.9278 & 0.9634 & 0.9927 & 0.0196 & 0.1009 & 0.0731 \\
+5\% & EAKD-RCF & 20 & 0.8789 & 0.0653 & 0.8942 & 0.928 & 0.9655 & 0.9935 & 0.0189 & 0.0991 & 0.0698 \\
+5\% & Conventional KD+RCF & 20 & 0.8773 & 0.0694 & 0.8923 & 0.929 & 0.9635 & 0.993 & 0.019 & 0.0975 & 0.0724 \\
+5\% & Fixed reliability (λ = 0.275) & 20 & 0.87 & 0.0609 & 0.888 & 0.9278 & 0.9634 & 0.9927 & 0.0196 & 0.1009 & 0.0731 \\
 10\% & EAKD-RCF & 20 & 0.8717 & 0.0741 & 0.8905 & 0.9366 & 0.9469 & 0.9865 & 0.0228 & 0.1103 & 0.0867 \\
-10\% & Conventional KD + RCF & 20 & 0.8666 & 0.0651 & 0.8874 & 0.9302 & 0.9467 & 0.9870 & 0.0230 & 0.1116 & 0.0878 \\
-10\% & REL\_FIXED & 20 & 0.8671 & 0.0686 & 0.8872 & 0.9363 & 0.9462 & 0.9864 & 0.0221 & 0.1102 & 0.0846 \\
-20\% & EAKD-RCF & 20 & 0.8048 & 0.0640 & 0.8387 & 0.8931 & 0.9082 & 0.9739 & 0.0377 & 0.1615 & 0.1371 \\
-20\% & Conventional KD + RCF & 20 & 0.8203 & 0.0578 & 0.8522 & 0.9066 & 0.9170 & 0.9771 & 0.0335 & 0.1548 & 0.1245 \\
-20\% & REL\_FIXED & 20 & 0.8104 & 0.0577 & 0.8434 & 0.8971 & 0.9140 & 0.9769 & 0.0353 & 0.1569 & 0.1284 \\
+10\% & Conventional KD+RCF & 20 & 0.8666 & 0.0651 & 0.8874 & 0.9302 & 0.9467 & 0.987 & 0.023 & 0.1116 & 0.0878 \\
+10\% & Fixed reliability (λ = 0.275) & 20 & 0.8671 & 0.0686 & 0.8872 & 0.9363 & 0.9462 & 0.9864 & 0.0221 & 0.1102 & 0.0846 \\
+20\% & EAKD-RCF & 20 & 0.8048 & 0.064 & 0.8387 & 0.8931 & 0.9082 & 0.9739 & 0.0377 & 0.1615 & 0.1371 \\
+20\% & Conventional KD+RCF & 20 & 0.8203 & 0.0578 & 0.8522 & 0.9066 & 0.917 & 0.9771 & 0.0335 & 0.1548 & 0.1245 \\
+20\% & Fixed reliability (λ = 0.275) & 20 & 0.8104 & 0.0577 & 0.8434 & 0.8971 & 0.914 & 0.9769 & 0.0353 & 0.1569 & 0.1284 \\
 \bottomrule
 \end{tabular}
-\\[2pt]\raggedright\footnotesize\textit{Evaluated on matched outer folds with clean outer test labels.}
 \end{table}

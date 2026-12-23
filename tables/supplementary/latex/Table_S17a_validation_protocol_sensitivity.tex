@@ -1,15 +1,14 @@
 \begin{table}[htbp]\centering\scriptsize
-\caption{Table S17a. Validation and refit protocol sensitivity across 40 matched tasks (M11-CF, frozen formal M12-S, exploratory M12-O and M12-F).}
+\caption{Table S17a validation protocol sensitivity}
 \label{tab:table_s17a_validation_protocol_sensitivity}
 \begin{tabular}{lccccccccccccc}
 \toprule
-\textbf{protocol} & \textbf{n\_common\_tasks} & \textbf{status} & \textbf{MCC\_mean} & \textbf{MCC\_sd} & \textbf{F1\_mean} & \textbf{GMean\_mean} & \textbf{AP\_mean} & \textbf{AUC\_mean} & \textbf{ECE\_mean} & \textbf{Brier\_mean} & \textbf{NLL\_mean} & \textbf{BSS\_mean} & \textbf{base\_model\_refit} \\
+\textbf{Validation protocol} & \textbf{Matched folds} & \textbf{Role} & \textbf{MCC} & \textbf{MCC SD} & \textbf{F1-score} & \textbf{G-Mean} & \textbf{AP} & \textbf{AUC} & \textbf{ECE} & \textbf{Brier} & \textbf{NLL (nats)} & \textbf{BSS} & \textbf{Base-model refitting} \\
 \midrule
-M11-CF & 40 & EXPLORATORY\_PROTOCOL & 0.6085 & 0.2958 & 0.6848 & 0.7816 & 0.8034 & 0.8937 & 0.0755 & 0.0768 & 0.2490 & 0.5282 & No outer refit \\
-M12-S & 40 & FORMAL\_FROZEN\_DEFAULT & 0.6562 & 0.2768 & 0.7088 & 0.7874 & 0.8128 & 0.9021 & 0.0784 & 0.0743 & 0.2402 & 0.5427 & NO full-train refit (zero distribution mismatch) \\
-M12-O & 40 & EXPLORATORY\_PROTOCOL & 0.6711 & 0.2722 & 0.7235 & 0.8044 & 0.8141 & 0.9030 & 0.0741 & 0.0745 & 0.2391 & 0.5444 & Base models refit on D\_train \\
-M12-F & 40 & EXPLORATORY\_PROTOCOL & 0.6776 & 0.2521 & 0.7218 & 0.8099 & 0.8142 & 0.9025 & 0.0776 & 0.0759 & 0.2449 & 0.5342 & Base models refit on D\_train \\
+Cross-fitted validation & 40 & Exploratory sensitivity & 0.6085 & 0.2958 & 0.6848 & 0.7816 & 0.8034 & 0.8937 & 0.0755 & 0.0768 & 0.249 & 0.5282 & No outer refit \\
+Same-model validation (Primary) & 40 & Primary protocol & 0.6562 & 0.2768 & 0.7088 & 0.7874 & 0.8128 & 0.9021 & 0.0784 & 0.0743 & 0.2402 & 0.5427 & No full-train refit (zero distribution mismatch) \\
+Full refit (OOF calibration) & 40 & Exploratory sensitivity & 0.6711 & 0.2722 & 0.7235 & 0.8044 & 0.8141 & 0.903 & 0.0741 & 0.0745 & 0.2391 & 0.5444 & Base models refit on outer training set \\
+Full refit (Retained calibration) & 40 & Exploratory sensitivity & 0.6776 & 0.2521 & 0.7218 & 0.8099 & 0.8142 & 0.9025 & 0.0776 & 0.0759 & 0.2449 & 0.5342 & Base models refit on outer training set \\
 \bottomrule
 \end{tabular}
-\\[2pt]\raggedright\footnotesize\textit{M12-S (0.6562) is the frozen formal default; exploratory M12-O (0.6711) and M12-F (0.6776) are diagnostic references only.}
 \end{table}

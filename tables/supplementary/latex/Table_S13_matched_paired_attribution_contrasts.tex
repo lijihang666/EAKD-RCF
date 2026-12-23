@@ -1,91 +1,90 @@
 \begin{table}[htbp]\centering\scriptsize
-\caption{Table S13. Matched dataset-level paired attribution contrasts (10 contrasts, N = 9 datasets) with separate original 6-test vs. exploratory 10-test Holm families.}
+\caption{Table S13 matched paired attribution contrasts}
 \label{tab:table_s13_matched_paired_attribution_contrasts}
-\begin{tabular}{lccccccccccccccc}
+\begin{tabular}{lcccccccccccc}
 \toprule
-\textbf{metric} & \textbf{contrast\_id} & \textbf{expression} & \textbf{family} & \textbf{left\_mean} & \textbf{right\_mean} & \textbf{mean\_diff} & \textbf{ci95\_lo} & \textbf{ci95\_hi} & \textbf{wins} & \textbf{ties} & \textbf{losses} & \textbf{rank\_biserial} & \textbf{wilcoxon\_p} & \textbf{holm\_p\_original\_6\_family} & \textbf{holm\_p\_exploratory\_10\_family} \\
+\textbf{Metric} & \textbf{Contrast (Left − Right)} & \textbf{Test family} & \textbf{Left mean} & \textbf{Right mean} & \textbf{Mean diff.} & \textbf{95\% CI lower} & \textbf{95\% CI upper} & \textbf{W / T / L} & \textbf{Rank-biserial r} & \textbf{Wilcoxon p (raw)} & \textbf{Holm p (6-family)} & \textbf{Holm p (10-family)} \\
 \midrule
-MCC & student\_minus\_supervised & EAKD student - Supervised MLP & exploratory\_attribution\_10 & 0.5854 & 0.5635 & 0.0219 & 0.0044 & 0.0394 & 9 & 0 & 0 & 1.0000 & 0.0039 & NA & 0.0391 \\
-MCC & student\_minus\_KD & EAKD student - Conventional KD & exploratory\_attribution\_10 & 0.5854 & 0.5968 & -0.0114 & -0.0319 & 0.0092 & 3 & 0 & 6 & -0.4667 & 0.2500 & NA & 1.0000 \\
-MCC & A\_minus\_student & EAKD-RCF - EAKD student & original\_attribution\_family & 0.6123 & 0.5854 & 0.0268 & 0.0016 & 0.0520 & 7 & 0 & 2 & 0.7333 & 0.0547 & 0.3281 & 0.4375 \\
-MCC & KD\_RCF\_minus\_KD & KD + RCF - Conventional KD & exploratory\_attribution\_10 & 0.6187 & 0.5968 & 0.0218 & -0.0029 & 0.0466 & 6 & 0 & 3 & 0.6000 & 0.1289 & NA & 0.7734 \\
-MCC & noKD\_RCF\_minus\_supervised & NoKD + RCF - Supervised MLP & exploratory\_attribution\_10 & 0.6043 & 0.5635 & 0.0408 & 0.0035 & 0.0782 & 8 & 0 & 1 & 0.8222 & 0.0273 & NA & 0.2461 \\
-MCC & A\_minus\_ensemble & EAKD-RCF - Teacher Ensemble & original\_attribution\_family & 0.6123 & 0.6068 & 0.0054 & -0.0076 & 0.0185 & 7 & 0 & 2 & 0.4667 & 0.2500 & 1.0000 & 1.0000 \\
-MCC & A\_minus\_teacher\_only & EAKD-RCF - Teacher-only selection & original\_attribution\_family & 0.6123 & 0.6111 & 0.0012 & -0.0048 & 0.0071 & 3 & 0 & 6 & -0.0222 & 1.0000 & 1.0000 & 1.0000 \\
-MCC & A\_minus\_KD\_RCF & EAKD-RCF - KD + RCF & original\_attribution\_family & 0.6123 & 0.6187 & -0.0064 & -0.0188 & 0.0060 & 4 & 0 & 5 & -0.3778 & 0.3594 & 1.0000 & 1.0000 \\
-MCC & A\_minus\_noKD\_RCF & EAKD-RCF - NoKD + RCF & original\_attribution\_family & 0.6123 & 0.6043 & 0.0079 & -0.0078 & 0.0236 & 4 & 0 & 5 & 0.2889 & 0.4961 & 1.0000 & 1.0000 \\
-MCC & A\_minus\_fixed & EAKD-RCF - Fixed fusion & original\_attribution\_family & 0.6123 & 0.5968 & 0.0155 & -0.0074 & 0.0384 & 6 & 2 & 1 & 0.7857 & 0.0781 & 0.3906 & 0.5469 \\
-F1 & student\_minus\_supervised & EAKD student - Supervised MLP & exploratory\_attribution\_10 & 0.6945 & 0.6869 & 0.0077 & -0.0070 & 0.0224 & 6 & 0 & 3 & 0.4222 & 0.3008 & NA & 1.0000 \\
-F1 & student\_minus\_KD & EAKD student - Conventional KD & exploratory\_attribution\_10 & 0.6945 & 0.7018 & -0.0072 & -0.0230 & 0.0086 & 3 & 0 & 6 & -0.3778 & 0.3594 & NA & 1.0000 \\
-F1 & A\_minus\_student & EAKD-RCF - EAKD student & original\_attribution\_family & 0.7178 & 0.6945 & 0.0233 & -0.0040 & 0.0505 & 7 & 0 & 2 & 0.6889 & 0.0742 & 0.4453 & 0.7422 \\
-F1 & KD\_RCF\_minus\_KD & KD + RCF - Conventional KD & exploratory\_attribution\_10 & 0.7229 & 0.7018 & 0.0212 & -0.0022 & 0.0446 & 6 & 0 & 3 & 0.6444 & 0.0977 & NA & 0.7812 \\
-F1 & noKD\_RCF\_minus\_supervised & NoKD + RCF - Supervised MLP & exploratory\_attribution\_10 & 0.7123 & 0.6869 & 0.0254 & -0.0157 & 0.0666 & 7 & 0 & 2 & 0.5111 & 0.2031 & NA & 1.0000 \\
-F1 & A\_minus\_ensemble & EAKD-RCF - Teacher Ensemble & original\_attribution\_family & 0.7178 & 0.7153 & 0.0025 & -0.0058 & 0.0109 & 6 & 0 & 3 & 0.2889 & 0.4961 & 1.0000 & 1.0000 \\
-F1 & A\_minus\_teacher\_only & EAKD-RCF - Teacher-only selection & original\_attribution\_family & 0.7178 & 0.7174 & 0.0004 & -0.0041 & 0.0049 & 3 & 0 & 6 & -0.1111 & 0.8203 & 1.0000 & 1.0000 \\
-F1 & A\_minus\_KD\_RCF & EAKD-RCF - KD + RCF & original\_attribution\_family & 0.7178 & 0.7229 & -0.0051 & -0.0192 & 0.0090 & 5 & 0 & 4 & -0.2000 & 0.6523 & 1.0000 & 1.0000 \\
-F1 & A\_minus\_noKD\_RCF & EAKD-RCF - NoKD + RCF & original\_attribution\_family & 0.7178 & 0.7123 & 0.0055 & -0.0048 & 0.0159 & 4 & 0 & 5 & 0.2889 & 0.4961 & 1.0000 & 1.0000 \\
-F1 & A\_minus\_fixed & EAKD-RCF - Fixed fusion & original\_attribution\_family & 0.7178 & 0.7009 & 0.0169 & -0.0057 & 0.0395 & 6 & 2 & 1 & 0.7857 & 0.0781 & 0.4453 & 0.7422 \\
-AP & student\_minus\_supervised & EAKD student - Supervised MLP & exploratory\_attribution\_10 & 0.7772 & 0.7467 & 0.0305 & 0.0149 & 0.0462 & 9 & 0 & 0 & 1.0000 & 0.0039 & NA & 0.0391 \\
-AP & student\_minus\_KD & EAKD student - Conventional KD & exploratory\_attribution\_10 & 0.7772 & 0.7921 & -0.0149 & -0.0318 & 0.0021 & 2 & 0 & 7 & -0.6444 & 0.0977 & NA & 0.4883 \\
-AP & A\_minus\_student & EAKD-RCF - EAKD student & original\_attribution\_family & 0.7974 & 0.7772 & 0.0202 & 0.0025 & 0.0379 & 8 & 0 & 1 & 0.9111 & 0.0117 & 0.0703 & 0.0938 \\
-AP & KD\_RCF\_minus\_KD & KD + RCF - Conventional KD & exploratory\_attribution\_10 & 0.7975 & 0.7921 & 0.0054 & -0.0117 & 0.0225 & 5 & 0 & 4 & -0.0667 & 0.9102 & NA & 1.0000 \\
-AP & noKD\_RCF\_minus\_supervised & NoKD + RCF - Supervised MLP & exploratory\_attribution\_10 & 0.7935 & 0.7467 & 0.0469 & 0.0248 & 0.0690 & 9 & 0 & 0 & 1.0000 & 0.0039 & NA & 0.0391 \\
-AP & A\_minus\_ensemble & EAKD-RCF - Teacher Ensemble & original\_attribution\_family & 0.7974 & 0.7934 & 0.0040 & -0.0044 & 0.0123 & 5 & 0 & 4 & 0.3333 & 0.4258 & 0.8516 & 1.0000 \\
-AP & A\_minus\_teacher\_only & EAKD-RCF - Teacher-only selection & original\_attribution\_family & 0.7974 & 0.7924 & 0.0050 & -0.0009 & 0.0109 & 7 & 0 & 2 & 0.6889 & 0.0742 & 0.2969 & 0.4453 \\
-AP & A\_minus\_KD\_RCF & EAKD-RCF - KD + RCF & original\_attribution\_family & 0.7974 & 0.7975 & -0.0001 & -0.0053 & 0.0051 & 5 & 0 & 4 & 0.0222 & 1.0000 & 1.0000 & 1.0000 \\
-AP & A\_minus\_noKD\_RCF & EAKD-RCF - NoKD + RCF & original\_attribution\_family & 0.7974 & 0.7935 & 0.0039 & 0.0001 & 0.0077 & 8 & 0 & 1 & 0.8667 & 0.0195 & 0.0977 & 0.1367 \\
-AP & A\_minus\_fixed & EAKD-RCF - Fixed fusion & original\_attribution\_family & 0.7974 & 0.7875 & 0.0100 & -0.0038 & 0.0237 & 5 & 2 & 2 & 0.6429 & 0.1562 & 0.4688 & 0.6250 \\
-AUC & student\_minus\_supervised & EAKD student - Supervised MLP & exploratory\_attribution\_10 & 0.8689 & 0.8509 & 0.0181 & 0.0073 & 0.0288 & 9 & 0 & 0 & 1.0000 & 0.0039 & NA & 0.0391 \\
-AUC & student\_minus\_KD & EAKD student - Conventional KD & exploratory\_attribution\_10 & 0.8689 & 0.8788 & -0.0099 & -0.0219 & 0.0022 & 3 & 0 & 6 & -0.6000 & 0.1289 & NA & 0.5469 \\
-AUC & A\_minus\_student & EAKD-RCF - EAKD student & original\_attribution\_family & 0.8791 & 0.8689 & 0.0102 & 0.0006 & 0.0198 & 8 & 0 & 1 & 0.9111 & 0.0117 & 0.0703 & 0.0938 \\
-AUC & KD\_RCF\_minus\_KD & KD + RCF - Conventional KD & exploratory\_attribution\_10 & 0.8781 & 0.8788 & -0.0007 & -0.0034 & 0.0020 & 4 & 0 & 5 & -0.2000 & 0.6523 & NA & 1.0000 \\
-AUC & noKD\_RCF\_minus\_supervised & NoKD + RCF - Supervised MLP & exploratory\_attribution\_10 & 0.8747 & 0.8509 & 0.0239 & 0.0082 & 0.0395 & 9 & 0 & 0 & 1.0000 & 0.0039 & NA & 0.0391 \\
-AUC & A\_minus\_ensemble & EAKD-RCF - Teacher Ensemble & original\_attribution\_family & 0.8791 & 0.8762 & 0.0029 & -0.0047 & 0.0104 & 5 & 0 & 4 & 0.2000 & 0.6523 & 1.0000 & 1.0000 \\
-AUC & A\_minus\_teacher\_only & EAKD-RCF - Teacher-only selection & original\_attribution\_family & 0.8791 & 0.8748 & 0.0043 & -0.0018 & 0.0103 & 7 & 0 & 2 & 0.6889 & 0.0742 & 0.2969 & 0.4453 \\
-AUC & A\_minus\_KD\_RCF & EAKD-RCF - KD + RCF & original\_attribution\_family & 0.8791 & 0.8781 & 0.0010 & -0.0021 & 0.0041 & 6 & 0 & 3 & 0.2000 & 0.6523 & 1.0000 & 1.0000 \\
-AUC & A\_minus\_noKD\_RCF & EAKD-RCF - NoKD + RCF & original\_attribution\_family & 0.8791 & 0.8747 & 0.0044 & -0.0014 & 0.0102 & 7 & 0 & 2 & 0.7778 & 0.0391 & 0.1953 & 0.2734 \\
-AUC & A\_minus\_fixed & EAKD-RCF - Fixed fusion & original\_attribution\_family & 0.8791 & 0.8740 & 0.0051 & -0.0022 & 0.0124 & 6 & 2 & 1 & 0.7143 & 0.1094 & 0.3281 & 0.5469 \\
-ECE & student\_minus\_supervised & EAKD student - Supervised MLP & exploratory\_attribution\_10 & 0.0810 & 0.0816 & -0.0005 & -0.0098 & 0.0108 & 5 & 0 & 4 & 0.1111 & 0.8203 & NA & 1.0000 \\
-ECE & student\_minus\_KD & EAKD student - Conventional KD & exploratory\_attribution\_10 & 0.0810 & 0.0767 & 0.0043 & -0.0105 & 0.0018 & 4 & 0 & 5 & -0.4667 & 0.2500 & NA & 1.0000 \\
-ECE & A\_minus\_student & EAKD-RCF - EAKD student & original\_attribution\_family & 0.0793 & 0.0810 & -0.0018 & -0.0051 & 0.0086 & 5 & 0 & 4 & 0.2000 & 0.6523 & 1.0000 & 1.0000 \\
-ECE & KD\_RCF\_minus\_KD & KD + RCF - Conventional KD & exploratory\_attribution\_10 & 0.0769 & 0.0767 & 0.0002 & -0.0045 & 0.0041 & 5 & 0 & 4 & 0.1556 & 0.7344 & NA & 1.0000 \\
-ECE & noKD\_RCF\_minus\_supervised & NoKD + RCF - Supervised MLP & exploratory\_attribution\_10 & 0.0751 & 0.0816 & -0.0065 & -0.0043 & 0.0172 & 6 & 0 & 3 & 0.4667 & 0.2500 & NA & 1.0000 \\
-ECE & A\_minus\_ensemble & EAKD-RCF - Teacher Ensemble & original\_attribution\_family & 0.0793 & 0.0776 & 0.0016 & -0.0098 & 0.0065 & 6 & 0 & 3 & 0.1111 & 0.8203 & 1.0000 & 1.0000 \\
-ECE & A\_minus\_teacher\_only & EAKD-RCF - Teacher-only selection & original\_attribution\_family & 0.0793 & 0.0778 & 0.0015 & -0.0085 & 0.0055 & 7 & 0 & 2 & 0.3333 & 0.4258 & 1.0000 & 1.0000 \\
-ECE & A\_minus\_KD\_RCF & EAKD-RCF - KD + RCF & original\_attribution\_family & 0.0793 & 0.0769 & 0.0024 & -0.0109 & 0.0061 & 7 & 0 & 2 & 0.4222 & 0.3008 & 1.0000 & 1.0000 \\
-ECE & A\_minus\_noKD\_RCF & EAKD-RCF - NoKD + RCF & original\_attribution\_family & 0.0793 & 0.0751 & 0.0042 & -0.0119 & 0.0035 & 3 & 0 & 6 & -0.4667 & 0.2500 & 1.0000 & 1.0000 \\
-ECE & A\_minus\_fixed & EAKD-RCF - Fixed fusion & original\_attribution\_family & 0.0793 & 0.0821 & -0.0028 & -0.0002 & 0.0057 & 6 & 2 & 1 & 0.8571 & 0.0469 & 0.2812 & 0.4688 \\
-Brier & student\_minus\_supervised & EAKD student - Supervised MLP & exploratory\_attribution\_10 & 0.1080 & 0.1160 & -0.0081 & 0.0029 & 0.0133 & 8 & 0 & 1 & 0.9111 & 0.0117 & NA & 0.1055 \\
-Brier & student\_minus\_KD & EAKD student - Conventional KD & exploratory\_attribution\_10 & 0.1080 & 0.1030 & 0.0050 & -0.0095 & -0.0005 & 2 & 0 & 7 & -0.6889 & 0.0742 & NA & 0.4453 \\
-Brier & A\_minus\_student & EAKD-RCF - EAKD student & original\_attribution\_family & 0.1037 & 0.1080 & -0.0043 & 0.0005 & 0.0080 & 7 & 0 & 2 & 0.8222 & 0.0273 & 0.1641 & 0.2188 \\
-Brier & KD\_RCF\_minus\_KD & KD + RCF - Conventional KD & exploratory\_attribution\_10 & 0.1037 & 0.1030 & 0.0007 & -0.0028 & 0.0014 & 1 & 0 & 8 & -0.6000 & 0.1289 & NA & 0.5156 \\
-Brier & noKD\_RCF\_minus\_supervised & NoKD + RCF - Supervised MLP & exploratory\_attribution\_10 & 0.1060 & 0.1160 & -0.0100 & 0.0027 & 0.0173 & 9 & 0 & 0 & 1.0000 & 0.0039 & NA & 0.0391 \\
-Brier & A\_minus\_ensemble & EAKD-RCF - Teacher Ensemble & original\_attribution\_family & 0.1037 & 0.1037 & -0.0000 & -0.0025 & 0.0025 & 5 & 0 & 4 & 0.0667 & 0.9102 & 1.0000 & 1.0000 \\
-Brier & A\_minus\_teacher\_only & EAKD-RCF - Teacher-only selection & original\_attribution\_family & 0.1037 & 0.1048 & -0.0011 & -0.0002 & 0.0024 & 8 & 0 & 1 & 0.6889 & 0.0742 & 0.2969 & 0.4453 \\
-Brier & A\_minus\_KD\_RCF & EAKD-RCF - KD + RCF & original\_attribution\_family & 0.1037 & 0.1037 & 0.0000 & -0.0014 & 0.0014 & 6 & 0 & 3 & 0.0667 & 0.9102 & 1.0000 & 1.0000 \\
-Brier & A\_minus\_noKD\_RCF & EAKD-RCF - NoKD + RCF & original\_attribution\_family & 0.1037 & 0.1060 & -0.0023 & -0.0002 & 0.0049 & 8 & 0 & 1 & 0.8222 & 0.0273 & 0.1641 & 0.2188 \\
-Brier & A\_minus\_fixed & EAKD-RCF - Fixed fusion & original\_attribution\_family & 0.1037 & 0.1054 & -0.0017 & -0.0006 & 0.0041 & 5 & 2 & 2 & 0.6429 & 0.1562 & 0.4688 & 0.5156 \\
-NLL & student\_minus\_supervised & EAKD student - Supervised MLP & exploratory\_attribution\_10 & 0.3408 & 0.3970 & -0.0563 & 0.0222 & 0.0903 & 8 & 0 & 1 & 0.9556 & 0.0078 & NA & 0.0703 \\
-NLL & student\_minus\_KD & EAKD student - Conventional KD & exploratory\_attribution\_10 & 0.3408 & 0.3268 & 0.0140 & -0.0266 & -0.0014 & 3 & 0 & 6 & -0.6889 & 0.0742 & NA & 0.4453 \\
-NLL & A\_minus\_student & EAKD-RCF - EAKD student & original\_attribution\_family & 0.3290 & 0.3408 & -0.0118 & 0.0015 & 0.0220 & 8 & 0 & 1 & 0.8222 & 0.0273 & 0.1367 & 0.1914 \\
-NLL & KD\_RCF\_minus\_KD & KD + RCF - Conventional KD & exploratory\_attribution\_10 & 0.3290 & 0.3268 & 0.0022 & -0.0093 & 0.0050 & 2 & 0 & 7 & -0.5556 & 0.1641 & NA & 0.6562 \\
-NLL & noKD\_RCF\_minus\_supervised & NoKD + RCF - Supervised MLP & exploratory\_attribution\_10 & 0.3365 & 0.3970 & -0.0606 & 0.0299 & 0.0912 & 9 & 0 & 0 & 1.0000 & 0.0039 & NA & 0.0391 \\
-NLL & A\_minus\_ensemble & EAKD-RCF - Teacher Ensemble & original\_attribution\_family & 0.3290 & 0.3274 & 0.0015 & -0.0083 & 0.0052 & 5 & 0 & 4 & -0.1111 & 0.8203 & 1.0000 & 1.0000 \\
-NLL & A\_minus\_teacher\_only & EAKD-RCF - Teacher-only selection & original\_attribution\_family & 0.3290 & 0.3319 & -0.0029 & -0.0001 & 0.0060 & 7 & 0 & 2 & 0.6444 & 0.0977 & 0.3906 & 0.4883 \\
-NLL & A\_minus\_KD\_RCF & EAKD-RCF - KD + RCF & original\_attribution\_family & 0.3290 & 0.3290 & 0.0000 & -0.0030 & 0.0030 & 5 & 0 & 4 & 0.1111 & 0.8203 & 1.0000 & 1.0000 \\
-NLL & A\_minus\_noKD\_RCF & EAKD-RCF - NoKD + RCF & original\_attribution\_family & 0.3290 & 0.3365 & -0.0075 & -0.0005 & 0.0155 & 8 & 0 & 1 & 0.8667 & 0.0195 & 0.1172 & 0.1562 \\
-NLL & A\_minus\_fixed & EAKD-RCF - Fixed fusion & original\_attribution\_family & 0.3290 & 0.3322 & -0.0032 & -0.0025 & 0.0089 & 5 & 2 & 2 & 0.5000 & 0.2969 & 0.8906 & 0.8906 \\
-BSS & student\_minus\_supervised & EAKD student - Supervised MLP & exploratory\_attribution\_10 & 0.4554 & 0.4172 & 0.0383 & 0.0168 & 0.0598 & 8 & 0 & 1 & 0.9556 & 0.0078 & NA & 0.0703 \\
-BSS & student\_minus\_KD & EAKD student - Conventional KD & exploratory\_attribution\_10 & 0.4554 & 0.4758 & -0.0204 & -0.0444 & 0.0036 & 2 & 0 & 7 & -0.6444 & 0.0977 & NA & 0.4883 \\
-BSS & A\_minus\_student & EAKD-RCF - EAKD student & original\_attribution\_family & 0.4810 & 0.4554 & 0.0255 & 0.0043 & 0.0468 & 7 & 0 & 2 & 0.8222 & 0.0273 & 0.1641 & 0.2188 \\
-BSS & KD\_RCF\_minus\_KD & KD + RCF - Conventional KD & exploratory\_attribution\_10 & 0.4810 & 0.4758 & 0.0052 & -0.0233 & 0.0337 & 1 & 0 & 8 & -0.6000 & 0.1289 & NA & 0.5156 \\
-BSS & noKD\_RCF\_minus\_supervised & NoKD + RCF - Supervised MLP & exploratory\_attribution\_10 & 0.4683 & 0.4172 & 0.0511 & 0.0206 & 0.0816 & 9 & 0 & 0 & 1.0000 & 0.0039 & NA & 0.0391 \\
-BSS & A\_minus\_ensemble & EAKD-RCF - Teacher Ensemble & original\_attribution\_family & 0.4810 & 0.4788 & 0.0021 & -0.0100 & 0.0142 & 5 & 0 & 4 & 0.1111 & 0.8203 & 1.0000 & 1.0000 \\
-BSS & A\_minus\_teacher\_only & EAKD-RCF - Teacher-only selection & original\_attribution\_family & 0.4810 & 0.4748 & 0.0062 & -0.0012 & 0.0136 & 8 & 0 & 1 & 0.6889 & 0.0742 & 0.2969 & 0.4453 \\
-BSS & A\_minus\_KD\_RCF & EAKD-RCF - KD + RCF & original\_attribution\_family & 0.4810 & 0.4810 & -0.0000 & -0.0080 & 0.0080 & 6 & 0 & 3 & 0.1556 & 0.7344 & 1.0000 & 1.0000 \\
-BSS & A\_minus\_noKD\_RCF & EAKD-RCF - NoKD + RCF & original\_attribution\_family & 0.4810 & 0.4683 & 0.0127 & -0.0019 & 0.0274 & 8 & 0 & 1 & 0.8222 & 0.0273 & 0.1641 & 0.2188 \\
-BSS & A\_minus\_fixed & EAKD-RCF - Fixed fusion & original\_attribution\_family & 0.4810 & 0.4702 & 0.0108 & -0.0021 & 0.0236 & 5 & 2 & 2 & 0.6429 & 0.1562 & 0.4688 & 0.5156 \\
+MCC & EAKD student − Supervised MLP & Exploratory (10-contrast) & 0.5854 & 0.5635 & 0.0219 & 0.0044 & 0.0394 & 9/0/0 & 1.0 & 0.0039 &  & 0.0391 \\
+MCC & EAKD student − KD & Exploratory (10-contrast) & 0.5854 & 0.5968 & -0.0114 & -0.0319 & 0.0092 & 3/0/6 & -0.467 & 0.25 &  & 1.0 \\
+MCC & EAKD-RCF − EAKD student & Primary (6-contrast) & 0.6123 & 0.5854 & 0.0268 & 0.0016 & 0.052 & 7/0/2 & 0.733 & 0.0547 & 0.3281 & 0.4375 \\
+MCC & Conventional KD+RCF − KD & Exploratory (10-contrast) & 0.6187 & 0.5968 & 0.0218 & -0.0029 & 0.0466 & 6/0/3 & 0.6 & 0.1289 &  & 0.7734 \\
+MCC & Supervised MLP+RCF − Supervised MLP & Exploratory (10-contrast) & 0.6043 & 0.5635 & 0.0408 & 0.0035 & 0.0782 & 8/0/1 & 0.822 & 0.0273 &  & 0.2461 \\
+MCC & EAKD-RCF − Teacher Ensemble & Primary (6-contrast) & 0.6123 & 0.6068 & 0.0054 & -0.0076 & 0.0185 & 7/0/2 & 0.467 & 0.25 & 1.0 & 1.0 \\
+MCC & EAKD-RCF − Teacher-only selection & Primary (6-contrast) & 0.6123 & 0.6111 & 0.0012 & -0.0048 & 0.0071 & 3/0/6 & -0.022 & 1.0 & 1.0 & 1.0 \\
+MCC & EAKD-RCF − Conventional KD+RCF & Primary (6-contrast) & 0.6123 & 0.6187 & -0.0064 & -0.0188 & 0.006 & 4/0/5 & -0.378 & 0.3594 & 1.0 & 1.0 \\
+MCC & EAKD-RCF − Supervised MLP+RCF & Primary (6-contrast) & 0.6123 & 0.6043 & 0.0079 & -0.0078 & 0.0236 & 4/0/5 & 0.289 & 0.4961 & 1.0 & 1.0 \\
+MCC & EAKD-RCF − EAKD+Fixed fusion & Primary (6-contrast) & 0.6123 & 0.5968 & 0.0155 & -0.0074 & 0.0384 & 6/2/1 & 0.786 & 0.0781 & 0.3906 & 0.5469 \\
+F1-score & EAKD student − Supervised MLP & Exploratory (10-contrast) & 0.6945 & 0.6869 & 0.0077 & -0.007 & 0.0224 & 6/0/3 & 0.422 & 0.3008 &  & 1.0 \\
+F1-score & EAKD student − KD & Exploratory (10-contrast) & 0.6945 & 0.7018 & -0.0072 & -0.023 & 0.0086 & 3/0/6 & -0.378 & 0.3594 &  & 1.0 \\
+F1-score & EAKD-RCF − EAKD student & Primary (6-contrast) & 0.7178 & 0.6945 & 0.0233 & -0.004 & 0.0505 & 7/0/2 & 0.689 & 0.0742 & 0.4453 & 0.7422 \\
+F1-score & Conventional KD+RCF − KD & Exploratory (10-contrast) & 0.7229 & 0.7018 & 0.0212 & -0.0022 & 0.0446 & 6/0/3 & 0.644 & 0.0977 &  & 0.7812 \\
+F1-score & Supervised MLP+RCF − Supervised MLP & Exploratory (10-contrast) & 0.7123 & 0.6869 & 0.0254 & -0.0157 & 0.0666 & 7/0/2 & 0.511 & 0.2031 &  & 1.0 \\
+F1-score & EAKD-RCF − Teacher Ensemble & Primary (6-contrast) & 0.7178 & 0.7153 & 0.0025 & -0.0058 & 0.0109 & 6/0/3 & 0.289 & 0.4961 & 1.0 & 1.0 \\
+F1-score & EAKD-RCF − Teacher-only selection & Primary (6-contrast) & 0.7178 & 0.7174 & 0.0004 & -0.0041 & 0.0049 & 3/0/6 & -0.111 & 0.8203 & 1.0 & 1.0 \\
+F1-score & EAKD-RCF − Conventional KD+RCF & Primary (6-contrast) & 0.7178 & 0.7229 & -0.0051 & -0.0192 & 0.009 & 5/0/4 & -0.2 & 0.6523 & 1.0 & 1.0 \\
+F1-score & EAKD-RCF − Supervised MLP+RCF & Primary (6-contrast) & 0.7178 & 0.7123 & 0.0055 & -0.0048 & 0.0159 & 4/0/5 & 0.289 & 0.4961 & 1.0 & 1.0 \\
+F1-score & EAKD-RCF − EAKD+Fixed fusion & Primary (6-contrast) & 0.7178 & 0.7009 & 0.0169 & -0.0057 & 0.0395 & 6/2/1 & 0.786 & 0.0781 & 0.4453 & 0.7422 \\
+AP & EAKD student − Supervised MLP & Exploratory (10-contrast) & 0.7772 & 0.7467 & 0.0305 & 0.0149 & 0.0462 & 9/0/0 & 1.0 & 0.0039 &  & 0.0391 \\
+AP & EAKD student − KD & Exploratory (10-contrast) & 0.7772 & 0.7921 & -0.0149 & -0.0318 & 0.0021 & 2/0/7 & -0.644 & 0.0977 &  & 0.4883 \\
+AP & EAKD-RCF − EAKD student & Primary (6-contrast) & 0.7974 & 0.7772 & 0.0202 & 0.0025 & 0.0379 & 8/0/1 & 0.911 & 0.0117 & 0.0703 & 0.0938 \\
+AP & Conventional KD+RCF − KD & Exploratory (10-contrast) & 0.7975 & 0.7921 & 0.0054 & -0.0117 & 0.0225 & 5/0/4 & -0.067 & 0.9102 &  & 1.0 \\
+AP & Supervised MLP+RCF − Supervised MLP & Exploratory (10-contrast) & 0.7935 & 0.7467 & 0.0469 & 0.0248 & 0.069 & 9/0/0 & 1.0 & 0.0039 &  & 0.0391 \\
+AP & EAKD-RCF − Teacher Ensemble & Primary (6-contrast) & 0.7974 & 0.7934 & 0.004 & -0.0044 & 0.0123 & 5/0/4 & 0.333 & 0.4258 & 0.8516 & 1.0 \\
+AP & EAKD-RCF − Teacher-only selection & Primary (6-contrast) & 0.7974 & 0.7924 & 0.005 & -0.0009 & 0.0109 & 7/0/2 & 0.689 & 0.0742 & 0.2969 & 0.4453 \\
+AP & EAKD-RCF − Conventional KD+RCF & Primary (6-contrast) & 0.7974 & 0.7975 & -0.0001 & -0.0053 & 0.0051 & 5/0/4 & 0.022 & 1.0 & 1.0 & 1.0 \\
+AP & EAKD-RCF − Supervised MLP+RCF & Primary (6-contrast) & 0.7974 & 0.7935 & 0.0039 & 0.0001 & 0.0077 & 8/0/1 & 0.867 & 0.0195 & 0.0977 & 0.1367 \\
+AP & EAKD-RCF − EAKD+Fixed fusion & Primary (6-contrast) & 0.7974 & 0.7875 & 0.01 & -0.0038 & 0.0237 & 5/2/2 & 0.643 & 0.1562 & 0.4688 & 0.625 \\
+AUC & EAKD student − Supervised MLP & Exploratory (10-contrast) & 0.8689 & 0.8509 & 0.0181 & 0.0073 & 0.0288 & 9/0/0 & 1.0 & 0.0039 &  & 0.0391 \\
+AUC & EAKD student − KD & Exploratory (10-contrast) & 0.8689 & 0.8788 & -0.0099 & -0.0219 & 0.0022 & 3/0/6 & -0.6 & 0.1289 &  & 0.5469 \\
+AUC & EAKD-RCF − EAKD student & Primary (6-contrast) & 0.8791 & 0.8689 & 0.0102 & 0.0006 & 0.0198 & 8/0/1 & 0.911 & 0.0117 & 0.0703 & 0.0938 \\
+AUC & Conventional KD+RCF − KD & Exploratory (10-contrast) & 0.8781 & 0.8788 & -0.0007 & -0.0034 & 0.002 & 4/0/5 & -0.2 & 0.6523 &  & 1.0 \\
+AUC & Supervised MLP+RCF − Supervised MLP & Exploratory (10-contrast) & 0.8747 & 0.8509 & 0.0239 & 0.0082 & 0.0395 & 9/0/0 & 1.0 & 0.0039 &  & 0.0391 \\
+AUC & EAKD-RCF − Teacher Ensemble & Primary (6-contrast) & 0.8791 & 0.8762 & 0.0029 & -0.0047 & 0.0104 & 5/0/4 & 0.2 & 0.6523 & 1.0 & 1.0 \\
+AUC & EAKD-RCF − Teacher-only selection & Primary (6-contrast) & 0.8791 & 0.8748 & 0.0043 & -0.0018 & 0.0103 & 7/0/2 & 0.689 & 0.0742 & 0.2969 & 0.4453 \\
+AUC & EAKD-RCF − Conventional KD+RCF & Primary (6-contrast) & 0.8791 & 0.8781 & 0.001 & -0.0021 & 0.0041 & 6/0/3 & 0.2 & 0.6523 & 1.0 & 1.0 \\
+AUC & EAKD-RCF − Supervised MLP+RCF & Primary (6-contrast) & 0.8791 & 0.8747 & 0.0044 & -0.0014 & 0.0102 & 7/0/2 & 0.778 & 0.0391 & 0.1953 & 0.2734 \\
+AUC & EAKD-RCF − EAKD+Fixed fusion & Primary (6-contrast) & 0.8791 & 0.874 & 0.0051 & -0.0022 & 0.0124 & 6/2/1 & 0.714 & 0.1094 & 0.3281 & 0.5469 \\
+ECE & EAKD student − Supervised MLP & Exploratory (10-contrast) & 0.081 & 0.0816 & -0.0005 & -0.0098 & 0.0108 & 5/0/4 & 0.111 & 0.8203 &  & 1.0 \\
+ECE & EAKD student − KD & Exploratory (10-contrast) & 0.081 & 0.0767 & 0.0043 & -0.0105 & 0.0018 & 4/0/5 & -0.467 & 0.25 &  & 1.0 \\
+ECE & EAKD-RCF − EAKD student & Primary (6-contrast) & 0.0793 & 0.081 & -0.0018 & -0.0051 & 0.0086 & 5/0/4 & 0.2 & 0.6523 & 1.0 & 1.0 \\
+ECE & Conventional KD+RCF − KD & Exploratory (10-contrast) & 0.0769 & 0.0767 & 0.0002 & -0.0045 & 0.0041 & 5/0/4 & 0.156 & 0.7344 &  & 1.0 \\
+ECE & Supervised MLP+RCF − Supervised MLP & Exploratory (10-contrast) & 0.0751 & 0.0816 & -0.0065 & -0.0043 & 0.0172 & 6/0/3 & 0.467 & 0.25 &  & 1.0 \\
+ECE & EAKD-RCF − Teacher Ensemble & Primary (6-contrast) & 0.0793 & 0.0776 & 0.0016 & -0.0098 & 0.0065 & 6/0/3 & 0.111 & 0.8203 & 1.0 & 1.0 \\
+ECE & EAKD-RCF − Teacher-only selection & Primary (6-contrast) & 0.0793 & 0.0778 & 0.0015 & -0.0085 & 0.0055 & 7/0/2 & 0.333 & 0.4258 & 1.0 & 1.0 \\
+ECE & EAKD-RCF − Conventional KD+RCF & Primary (6-contrast) & 0.0793 & 0.0769 & 0.0024 & -0.0109 & 0.0061 & 7/0/2 & 0.422 & 0.3008 & 1.0 & 1.0 \\
+ECE & EAKD-RCF − Supervised MLP+RCF & Primary (6-contrast) & 0.0793 & 0.0751 & 0.0042 & -0.0119 & 0.0035 & 3/0/6 & -0.467 & 0.25 & 1.0 & 1.0 \\
+ECE & EAKD-RCF − EAKD+Fixed fusion & Primary (6-contrast) & 0.0793 & 0.0821 & -0.0028 & -0.0002 & 0.0057 & 6/2/1 & 0.857 & 0.0469 & 0.2812 & 0.4688 \\
+Brier & EAKD student − Supervised MLP & Exploratory (10-contrast) & 0.108 & 0.116 & -0.0081 & 0.0029 & 0.0133 & 8/0/1 & 0.911 & 0.0117 &  & 0.1055 \\
+Brier & EAKD student − KD & Exploratory (10-contrast) & 0.108 & 0.103 & 0.005 & -0.0095 & -0.0005 & 2/0/7 & -0.689 & 0.0742 &  & 0.4453 \\
+Brier & EAKD-RCF − EAKD student & Primary (6-contrast) & 0.1037 & 0.108 & -0.0043 & 0.0005 & 0.008 & 7/0/2 & 0.822 & 0.0273 & 0.1641 & 0.2188 \\
+Brier & Conventional KD+RCF − KD & Exploratory (10-contrast) & 0.1037 & 0.103 & 0.0007 & -0.0028 & 0.0014 & 1/0/8 & -0.6 & 0.1289 &  & 0.5156 \\
+Brier & Supervised MLP+RCF − Supervised MLP & Exploratory (10-contrast) & 0.106 & 0.116 & -0.01 & 0.0027 & 0.0173 & 9/0/0 & 1.0 & 0.0039 &  & 0.0391 \\
+Brier & EAKD-RCF − Teacher Ensemble & Primary (6-contrast) & 0.1037 & 0.1037 & -2e-06 & -0.0025 & 0.0025 & 5/0/4 & 0.067 & 0.9102 & 1.0 & 1.0 \\
+Brier & EAKD-RCF − Teacher-only selection & Primary (6-contrast) & 0.1037 & 0.1048 & -0.0011 & -0.0002 & 0.0024 & 8/0/1 & 0.689 & 0.0742 & 0.2969 & 0.4453 \\
+Brier & EAKD-RCF − Conventional KD+RCF & Primary (6-contrast) & 0.1037 & 0.1037 & 3e-06 & -0.0014 & 0.0014 & 6/0/3 & 0.067 & 0.9102 & 1.0 & 1.0 \\
+Brier & EAKD-RCF − Supervised MLP+RCF & Primary (6-contrast) & 0.1037 & 0.106 & -0.0023 & -0.0002 & 0.0049 & 8/0/1 & 0.822 & 0.0273 & 0.1641 & 0.2188 \\
+Brier & EAKD-RCF − EAKD+Fixed fusion & Primary (6-contrast) & 0.1037 & 0.1054 & -0.0017 & -0.0006 & 0.0041 & 5/2/2 & 0.643 & 0.1562 & 0.4688 & 0.5156 \\
+NLL & EAKD student − Supervised MLP & Exploratory (10-contrast) & 0.3408 & 0.397 & -0.0563 & 0.0222 & 0.0903 & 8/0/1 & 0.956 & 0.0078 &  & 0.0703 \\
+NLL & EAKD student − KD & Exploratory (10-contrast) & 0.3408 & 0.3268 & 0.014 & -0.0266 & -0.0014 & 3/0/6 & -0.689 & 0.0742 &  & 0.4453 \\
+NLL & EAKD-RCF − EAKD student & Primary (6-contrast) & 0.329 & 0.3408 & -0.0118 & 0.0015 & 0.022 & 8/0/1 & 0.822 & 0.0273 & 0.1367 & 0.1914 \\
+NLL & Conventional KD+RCF − KD & Exploratory (10-contrast) & 0.329 & 0.3268 & 0.0022 & -0.0093 & 0.005 & 2/0/7 & -0.556 & 0.1641 &  & 0.6562 \\
+NLL & Supervised MLP+RCF − Supervised MLP & Exploratory (10-contrast) & 0.3365 & 0.397 & -0.0606 & 0.0299 & 0.0912 & 9/0/0 & 1.0 & 0.0039 &  & 0.0391 \\
+NLL & EAKD-RCF − Teacher Ensemble & Primary (6-contrast) & 0.329 & 0.3274 & 0.0015 & -0.0083 & 0.0052 & 5/0/4 & -0.111 & 0.8203 & 1.0 & 1.0 \\
+NLL & EAKD-RCF − Teacher-only selection & Primary (6-contrast) & 0.329 & 0.3319 & -0.0029 & -0.0001 & 0.006 & 7/0/2 & 0.644 & 0.0977 & 0.3906 & 0.4883 \\
+NLL & EAKD-RCF − Conventional KD+RCF & Primary (6-contrast) & 0.329 & 0.329 & 2.9e-05 & -0.003 & 0.003 & 5/0/4 & 0.111 & 0.8203 & 1.0 & 1.0 \\
+NLL & EAKD-RCF − Supervised MLP+RCF & Primary (6-contrast) & 0.329 & 0.3365 & -0.0075 & -0.0005 & 0.0155 & 8/0/1 & 0.867 & 0.0195 & 0.1172 & 0.1562 \\
+NLL & EAKD-RCF − EAKD+Fixed fusion & Primary (6-contrast) & 0.329 & 0.3322 & -0.0032 & -0.0025 & 0.0089 & 5/2/2 & 0.5 & 0.2969 & 0.8906 & 0.8906 \\
+BSS & EAKD student − Supervised MLP & Exploratory (10-contrast) & 0.4554 & 0.4172 & 0.0383 & 0.0168 & 0.0598 & 8/0/1 & 0.956 & 0.0078 &  & 0.0703 \\
+BSS & EAKD student − KD & Exploratory (10-contrast) & 0.4554 & 0.4758 & -0.0204 & -0.0444 & 0.0036 & 2/0/7 & -0.644 & 0.0977 &  & 0.4883 \\
+BSS & EAKD-RCF − EAKD student & Primary (6-contrast) & 0.481 & 0.4554 & 0.0255 & 0.0043 & 0.0468 & 7/0/2 & 0.822 & 0.0273 & 0.1641 & 0.2188 \\
+BSS & Conventional KD+RCF − KD & Exploratory (10-contrast) & 0.481 & 0.4758 & 0.0052 & -0.0233 & 0.0337 & 1/0/8 & -0.6 & 0.1289 &  & 0.5156 \\
+BSS & Supervised MLP+RCF − Supervised MLP & Exploratory (10-contrast) & 0.4683 & 0.4172 & 0.0511 & 0.0206 & 0.0816 & 9/0/0 & 1.0 & 0.0039 &  & 0.0391 \\
+BSS & EAKD-RCF − Teacher Ensemble & Primary (6-contrast) & 0.481 & 0.4788 & 0.0021 & -0.01 & 0.0142 & 5/0/4 & 0.111 & 0.8203 & 1.0 & 1.0 \\
+BSS & EAKD-RCF − Teacher-only selection & Primary (6-contrast) & 0.481 & 0.4748 & 0.0062 & -0.0012 & 0.0136 & 8/0/1 & 0.689 & 0.0742 & 0.2969 & 0.4453 \\
+BSS & EAKD-RCF − Conventional KD+RCF & Primary (6-contrast) & 0.481 & 0.481 & -3.5e-05 & -0.008 & 0.008 & 6/0/3 & 0.156 & 0.7344 & 1.0 & 1.0 \\
+BSS & EAKD-RCF − Supervised MLP+RCF & Primary (6-contrast) & 0.481 & 0.4683 & 0.0127 & -0.0019 & 0.0274 & 8/0/1 & 0.822 & 0.0273 & 0.1641 & 0.2188 \\
+BSS & EAKD-RCF − EAKD+Fixed fusion & Primary (6-contrast) & 0.481 & 0.4702 & 0.0108 & -0.0021 & 0.0236 & 5/2/2 & 0.643 & 0.1562 & 0.4688 & 0.5156 \\
 \bottomrule
 \end{tabular}
-\\[2pt]\raggedright\footnotesize\textit{Original 6-test family and R1.5.6 exploratory 10-test family are reported in strictly separate columns and never conflated.}
 \end{table}

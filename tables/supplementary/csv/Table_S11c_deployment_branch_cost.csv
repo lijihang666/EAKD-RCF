@@ -1,7 +1,7 @@
-﻿winner,deploy_family,n_folds,pct_of_225,mean_single_infer_ms,sd_single_infer_ms,mean_batch_infer_ms,mean_pickle_kb,sd_pickle_kb
-fixed,Fused_Student_Plus_Teachers,74,32.888888888888886,115.5209770270243,59.6786487848776,122.92450108108528,2221.567461993244,1665.848781020032
-teacher_pool:LR,Direct_Teacher_Bypass,39,17.333333333333332,14.055230256399526,7.420368962335271,14.439479487194689,11.057742387820513,2.1288287174886804
-rcf,Fused_Student_Plus_Teachers,35,15.555555555555555,128.3884811428477,71.80411201049279,171.8752200000095,5078.684123883929,2848.047468971458
-teacher_pool:RF,Direct_Teacher_Bypass,28,12.444444444444445,71.94458642858793,53.320145670355416,86.44484499999362,3700.224330357143,1822.535472222674
-teacher,Direct_Teacher_Bypass,27,12.0,117.77887407407016,58.55511237705044,139.0630266666747,4742.524992766204,2441.597648687661
-teacher_pool:XGB,Direct_Teacher_Bypass,22,9.77777777777778,8.323592727261934,5.3341022200229045,13.018064545459792,239.8221324573864,19.915748659314136
+﻿Deployed branch,Deployment family,Selected folds,Share of 225 folds (%),Single infer. mean (ms),Single infer. SD (ms),Batch infer. mean (ms),Serialized size mean (KiB),Serialized size SD (KiB)
+Fixed fusion,Fused (student + teachers),74,32.89,115.52,59.68,122.92,2221.6,1665.8
+LR teacher,Direct teacher (bypasses student),39,17.33,14.06,7.42,14.44,11.1,2.1
+Adaptive fusion,Fused (student + teachers),35,15.56,128.39,71.80,171.88,5078.7,2848.0
+RF teacher,Direct teacher (bypasses student),28,12.44,71.94,53.32,86.44,3700.2,1822.5
+Teacher Ensemble,Direct teacher (bypasses student),27,12.00,117.78,58.56,139.06,4742.5,2441.6
+XGBoost teacher,Direct teacher (bypasses student),22,9.78,8.32,5.33,13.02,239.8,19.9

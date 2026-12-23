@@ -1,0 +1,68 @@
+﻿category,internal_code,public_display_name,definition_note
+method_primary,A,EAKD-RCF,Primary proposed method (frozen Final-A)
+method_primary,Final-A,EAKD-RCF,Internal alias for frozen proposed method
+method_primary,ESTD-KD-RCF,EAKD-RCF,Legacy alias in config filter
+method_primary,LR,LR,Logistic Regression (class-weighted)
+method_primary,RF,RF,Random Forest (class-weighted)
+method_primary,XGBoost,XGBoost,Extreme Gradient Boosting
+method_primary,BalancedRF,BalancedRF,Balanced Random Forest
+method_primary,EasyEnsemble,EasyEnsemble,EasyEnsemble classifier
+method_primary,SMOTE + LR,SMOTE+LR,SMOTE/SMOTENC/SMOTEN + Logistic Regression
+method_primary,AdaBoost,AdaBoost,AdaBoost (SAMME.R)
+method_primary,RUSBoost,RUSBoost,RUSBoost (SAMME.R)
+method_primary,KD,KD,"Conventional knowledge distillation (fixed T=2.0, lambda=0.7)"
+method_primary,Conventional KD,KD,Standalone conventional KD baseline (distinct from Conventional KD+RCF)
+method_primary,BKD,BKD,Balanced Knowledge Distillation (tabular adaptation)
+method_primary,CBD,CBD,Class-Balanced Distillation (tabular adaptation)
+method_primary,CalibKD,CalibKD,Calibrated Knowledge Distillation (tabular adaptation)
+method_primary,CCKD,CCKD,Class-Conditional Knowledge Distillation (tabular adaptation)
+method_primary,SRW-KD,SRW-KD,Sample-Reweighted Knowledge Distillation (tabular adaptation)
+method_primary,Yang-ATD-adapted,Yang-ATD,Adaptive Temperature Distillation (tabular adaptation)
+method_primary,UMKD-UDD-adapted,UMKD-UDD,Uncertainty-Aware Multi-Expert KD (tabular adaptation)
+method_primary,CB-DistillGrad,CB-DistillGrad,Class-Balanced Gradient Distillation (tabular adaptation)
+method_primary,Soft Voting,Soft Voting,Equal-weight LR+RF+XGBoost ensemble
+method_primary,Stacking,Stacking,OOF logistic-regression meta-learner over LR+RF+XGBoost
+method_attribution,supervised,Supervised MLP,Hard-label MLP student without distillation
+method_attribution,student,EAKD student,Adaptively distilled MLP student without RCF
+method_attribution,fixed,EAKD+Fixed fusion,Fixed 0.75*p^S + 0.25*p^T fusion
+method_attribution,ensemble,Teacher Ensemble,Raw-Brier-weighted heterogeneous teacher ensemble
+method_attribution,teacher_only,Teacher-only selection,Validation-driven selection over teacher outputs only
+method_attribution,noKD_RCF,Supervised MLP+RCF,Hard-label MLP student paired with full RCF
+method_attribution,KD_RCF,Conventional KD+RCF,Conventional KD paired with identical RCF
+ablation,011,w/o Dynamic Temperature,T: Off (fixed T=2.0) | R: On | C: On
+ablation,101,w/o Global Reliability,T: On | R: Off (fixed lambda=0.275) | C: On
+ablation,110,w/o Candidate-pool Selection,"T: On | R: On | C: Off (adaptive fusion head when eligible, else fixed fallback)"
+ablation,noBrier,w/o Brier Regularization,Full EAKD-RCF with mu_B=0
+ablation,000,T: Off | R: Off | C: Off,"Fixed T=2.0, fixed lambda=0.275, no candidate-pool selection"
+ablation,001,T: Off | R: Off | C: On,"Fixed T=2.0, fixed lambda=0.275, full candidate-pool selection"
+ablation,010,T: Off | R: On | C: Off,"Fixed T=2.0, global reliability, no candidate-pool selection"
+ablation,100,T: On | R: Off | C: Off,"Dynamic T=1+H^2, fixed lambda=0.275, no candidate-pool selection"
+temperature,T_INC,Increasing: T(H) = 1 + H^2 (EAKD-RCF),Frozen default quadratic increasing schedule
+temperature,T_SAT,Saturating: 1 + (1-e^{-2H})/(1-e^{-2}),Concave saturating entropy schedule
+temperature,T_CLASS_ENTROPY,Class-normalized entropy,1 + half*H^2 (0.5 factor for predicted minority class)
+temperature,T_MEAN_FIXED,Mean-matched fixed T,Constant temperature equal to fold mean of 1+H^2
+temperature,T_DOWN,Decreasing: 2 - H^2,Decreasing entropy-temperature schedule
+temperature,T_FIXED,Fixed T = 2.0,Constant temperature T=2.0
+reliability,REL_GLOBAL,Global reliability (EAKD-RCF),Fold-level mean reliability coefficient lambda_bar
+reliability,REL_BALANCED,Class-balanced reliability,Equal-weight average of class-0 and class-1 mean reliability
+reliability,REL_FIXED,Fixed reliability (lambda = 0.275),Constant distillation weight lambda=0.275
+reliability,REL_CONDITIONAL,Class-conditional reliability,Class-specific mean reliability mu_{y_i}
+dataset_core,Mammographic,Mammographic,"Core UCI Mammographic Mass benchmark (n=961, IR=1.16)"
+dataset_external,Mammography_OpenML,Mammography,"External OpenML ID 310 dataset (n=11,183, IR=42.01; distinct from Mammographic)"
+dataset_external,Abalone19_KEEL,Abalone19,"External KEEL cod=115 dataset derived from UCI Abalone (n=4,174, IR=129.44)"
+protocol,M11-CF,Cross-fitted validation,Exploratory cross-fitted internal calibration/selection
+protocol,M12-S,Same-model validation (Primary),Frozen primary protocol without outer full-train refit
+protocol,M12-O,Full refit (OOF calibration),Exploratory full-train refit with OOF calibration
+protocol,M12-F,Full refit (Retained calibration),Exploratory full-train refit retaining Val calibrator
+branch,fixed,Fixed fusion,0.75*p^S + 0.25*p^T candidate branch
+branch,rcf,Adaptive fusion,10-feature logistic meta-fusion candidate branch
+branch,teacher,Teacher Ensemble,Raw-Brier-weighted unified teacher candidate branch
+branch,teacher_pool:LR,LR teacher,Single Platt-calibrated LR teacher candidate branch
+branch,teacher_pool:RF,RF teacher,Single Platt-calibrated RF teacher candidate branch
+branch,teacher_pool:XGB,XGBoost teacher,Single uncalibrated XGBoost teacher candidate branch
+gate,G0_frozen_gt40,Primary support gate (min class > 40),Frozen teacher-pool eligibility threshold
+gate,G1_teacher_pool_open,Relaxed support gate (teachers admitted),Exploratory diagnostic relaxing >40 teacher gate
+gate,G2_guarded_platt_open,Relaxed gate + guarded Platt,Exploratory diagnostic with positive-slope Platt guard
+metric,Brier0,BS0,Negative-class conditional Brier score
+metric,Brier1,BS1,Positive-class conditional Brier score
+metric,balanced_brier,Balanced Brier (BS_bal),Equal-weight average (BS0 + BS1) / 2

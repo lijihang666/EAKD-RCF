@@ -1,90 +1,89 @@
 \begin{table}[htbp]\centering\scriptsize
-\caption{Table S17b. External failure-stage diagnostics (AB01–AB05), calibration × threshold 2×2 grid, and support-gate G0/G1/G2 sensitivity (EXPLORATORY\_ONLY marked).}
+\caption{Table S17b external failure diagnostics}
 \label{tab:table_s17b_external_failure_diagnostics}
 \begin{tabular}{lcccccccccc}
 \toprule
-\textbf{diagnostic\_group} & \textbf{dataset} & \textbf{method\_or\_component} & \textbf{condition} & \textbf{n\_folds} & \textbf{MCC} & \textbf{AP} & \textbf{AUC} & \textbf{Brier} & \textbf{Brier1} & \textbf{status} \\
+\textbf{Diagnostic category} & \textbf{Dataset} & \textbf{Method / component} & \textbf{Condition} & \textbf{Folds} & \textbf{MCC} & \textbf{AP} & \textbf{AUC} & \textbf{Brier} & \textbf{BS1} & \textbf{Evidence tier} \\
 \midrule
-AB02\_teacher & Abalone19\_KEEL & teacher\_LR\_calibrated & FROZEN\_FORMAL\_DIAGNOSTIC & 25 & 0.0690 & 0.0425 & 0.8348 & 0.0078 & 0.9711 & DIAGNOSTIC\_REPLAY \\
-AB02\_teacher & Abalone19\_KEEL & teacher\_LR\_raw & FROZEN\_FORMAL\_DIAGNOSTIC & 25 & 0.0792 & 0.0434 & 0.8352 & 0.1378 & 0.2159 & DIAGNOSTIC\_REPLAY \\
-AB02\_teacher & Abalone19\_KEEL & teacher\_RF\_calibrated & FROZEN\_FORMAL\_DIAGNOSTIC & 25 & 0.0113 & 0.0359 & 0.7010 & 0.0076 & 0.9788 & DIAGNOSTIC\_REPLAY \\
-AB02\_teacher & Abalone19\_KEEL & teacher\_RF\_raw & FROZEN\_FORMAL\_DIAGNOSTIC & 25 & 0.0405 & 0.0361 & 0.7329 & 0.0078 & 0.9567 & DIAGNOSTIC\_REPLAY \\
-AB02\_teacher & Abalone19\_KEEL & teacher\_XGB\_calibrated & FROZEN\_FORMAL\_DIAGNOSTIC & 25 & 0.0493 & 0.0516 & 0.7582 & 0.0079 & 0.9611 & DIAGNOSTIC\_REPLAY \\
-AB02\_teacher & Abalone19\_KEEL & teacher\_XGB\_raw & FROZEN\_FORMAL\_DIAGNOSTIC & 25 & 0.0493 & 0.0516 & 0.7582 & 0.0079 & 0.9611 & DIAGNOSTIC\_REPLAY \\
-AB02\_teacher & Abalone19\_KEEL & teacher\_weighted\_ensemble & FROZEN\_FORMAL\_DIAGNOSTIC & 25 & 0.0450 & 0.0506 & 0.7847 & 0.0077 & 0.9696 & DIAGNOSTIC\_REPLAY \\
-AB03\_raw\_student & Abalone19\_KEEL & KD\_raw\_student\_prob & FROZEN\_FORMAL\_DIAGNOSTIC & 25 & 0.0526 & 0.0376 & 0.7882 & 0.0082 & 0.9173 & DIAGNOSTIC\_REPLAY \\
-AB03\_raw\_student & Abalone19\_KEEL & student\_raw\_student\_prob & FROZEN\_FORMAL\_DIAGNOSTIC & 25 & 0.0525 & 0.0379 & 0.7484 & 0.0165 & 0.8121 & DIAGNOSTIC\_REPLAY \\
-AB03\_raw\_student & Abalone19\_KEEL & supervised\_raw\_student\_prob & FROZEN\_FORMAL\_DIAGNOSTIC & 25 & 0.0559 & 0.0428 & 0.7535 & 0.0344 & 0.7563 & DIAGNOSTIC\_REPLAY \\
-AB03\_teacher\_oof\_soft & Abalone19\_KEEL & Sub\_OOF\_soft\_target\_stats & FROZEN\_FORMAL\_DIAGNOSTIC & 25 & 0.0550 & 0.0348 & 0.7576 & 0.0077 & 0.9679 & DIAGNOSTIC\_REPLAY \\
-AB05\_stage\_final & Abalone19\_KEEL & A\_final(win=fixed) & FROZEN\_FORMAL\_DIAGNOSTIC & 9 & 0.0353 & 0.0400 & 0.7341 & 0.0109 & 0.9275 & DIAGNOSTIC\_REPLAY \\
-AB05\_stage\_final & Abalone19\_KEEL & A\_final(win=rcf) & FROZEN\_FORMAL\_DIAGNOSTIC & 16 & 0.0437 & 0.0413 & 0.7689 & 0.0089 & 0.9039 & DIAGNOSTIC\_REPLAY \\
-AB05\_stage\_final & Abalone19\_KEEL & KD\_RCF\_final(win=fixed) & FROZEN\_FORMAL\_DIAGNOSTIC & 21 & 0.0742 & 0.0402 & 0.7944 & 0.0079 & 0.9401 & DIAGNOSTIC\_REPLAY \\
-AB05\_stage\_final & Abalone19\_KEEL & KD\_RCF\_final(win=rcf) & FROZEN\_FORMAL\_DIAGNOSTIC & 4 & 0.0425 & 0.0354 & 0.8040 & 0.0076 & 0.9480 & DIAGNOSTIC\_REPLAY \\
-AB05\_stage\_final & Abalone19\_KEEL & KD\_final(win=student) & FROZEN\_FORMAL\_DIAGNOSTIC & 25 & 0.0614 & 0.0376 & 0.7882 & 0.0079 & 0.9398 & DIAGNOSTIC\_REPLAY \\
-AB05\_stage\_final & Abalone19\_KEEL & fixed\_final(win=fixed) & FROZEN\_FORMAL\_DIAGNOSTIC & 25 & 0.0469 & 0.0402 & 0.7532 & 0.0110 & 0.8915 & DIAGNOSTIC\_REPLAY \\
-AB05\_stage\_final & Abalone19\_KEEL & noKD\_RCF\_final(win=fixed) & FROZEN\_FORMAL\_DIAGNOSTIC & 6 & 0.0277 & 0.0642 & 0.7105 & 0.0090 & 0.9532 & DIAGNOSTIC\_REPLAY \\
-AB05\_stage\_final & Abalone19\_KEEL & noKD\_RCF\_final(win=rcf) & FROZEN\_FORMAL\_DIAGNOSTIC & 19 & 0.0491 & 0.0391 & 0.7856 & 0.0110 & 0.8927 & DIAGNOSTIC\_REPLAY \\
-AB05\_stage\_final & Abalone19\_KEEL & student\_final(win=student) & FROZEN\_FORMAL\_DIAGNOSTIC & 25 & 0.0526 & 0.0379 & 0.7484 & 0.0140 & 0.8524 & DIAGNOSTIC\_REPLAY \\
-AB05\_stage\_final & Abalone19\_KEEL & supervised\_final(win=student) & FROZEN\_FORMAL\_DIAGNOSTIC & 25 & 0.0520 & 0.0420 & 0.7224 & 0.0158 & 0.9236 & DIAGNOSTIC\_REPLAY \\
-AB05\_stage\_raw\_student & Abalone19\_KEEL & A\_raw\_student\_prob & FROZEN\_FORMAL\_DIAGNOSTIC & 25 & 0.0525 & 0.0379 & 0.7484 & 0.0165 & 0.8121 & DIAGNOSTIC\_REPLAY \\
-AB05\_stage\_raw\_student & Abalone19\_KEEL & KD\_RCF\_raw\_student\_prob & FROZEN\_FORMAL\_DIAGNOSTIC & 25 & 0.0526 & 0.0376 & 0.7882 & 0.0082 & 0.9173 & DIAGNOSTIC\_REPLAY \\
-AB05\_stage\_raw\_student & Abalone19\_KEEL & fixed\_raw\_student\_prob & FROZEN\_FORMAL\_DIAGNOSTIC & 25 & 0.0525 & 0.0379 & 0.7484 & 0.0165 & 0.8121 & DIAGNOSTIC\_REPLAY \\
-AB05\_stage\_raw\_student & Abalone19\_KEEL & noKD\_RCF\_raw\_student\_prob & FROZEN\_FORMAL\_DIAGNOSTIC & 25 & 0.0559 & 0.0428 & 0.7535 & 0.0344 & 0.7563 & DIAGNOSTIC\_REPLAY \\
-CALIBRATION\_THRESHOLD\_2x2 & Abalone19\_KEEL & A & Auto\_Original | val\_opt\_MCC & 25 & 0.0407 & 0.0408 & 0.7564 & 0.0096 & 0.9124 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Abalone19\_KEEL & A & Platt | fixed\_0.5 & 25 & 0.0000 & 0.0408 & 0.7564 & 0.0076 & 0.9711 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Abalone19\_KEEL & A & Platt | val\_opt\_MCC & 25 & 0.0401 & 0.0408 & 0.7564 & 0.0076 & 0.9711 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Abalone19\_KEEL & A & RAW | fixed\_0.5 & 25 & 0.0000 & 0.0420 & 0.7725 & 0.0104 & 0.8843 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Abalone19\_KEEL & A & RAW | val\_opt\_MCC & 25 & 0.0435 & 0.0420 & 0.7725 & 0.0104 & 0.8843 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Abalone19\_KEEL & KD\_RCF & Auto\_Original | val\_opt\_MCC & 25 & 0.0692 & 0.0395 & 0.7959 & 0.0078 & 0.9413 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Abalone19\_KEEL & KD\_RCF & Platt | fixed\_0.5 & 25 & 0.0000 & 0.0395 & 0.7959 & 0.0076 & 0.9680 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Abalone19\_KEEL & KD\_RCF & Platt | val\_opt\_MCC & 25 & 0.0585 & 0.0395 & 0.7959 & 0.0076 & 0.9680 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Abalone19\_KEEL & KD\_RCF & RAW | fixed\_0.5 & 25 & 0.0000 & 0.0395 & 0.7959 & 0.0079 & 0.9324 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Abalone19\_KEEL & KD\_RCF & RAW | val\_opt\_MCC & 25 & 0.0665 & 0.0395 & 0.7959 & 0.0079 & 0.9324 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Abalone19\_KEEL & ensemble & Auto\_Original | val\_opt\_MCC & 25 & 0.0453 & 0.0483 & 0.7328 & 0.0077 & 0.9721 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Abalone19\_KEEL & ensemble & Platt | fixed\_0.5 & 25 & -0.0001 & 0.0483 & 0.7328 & 0.0077 & 0.9762 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Abalone19\_KEEL & ensemble & Platt | val\_opt\_MCC & 25 & 0.0480 & 0.0483 & 0.7328 & 0.0077 & 0.9762 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Abalone19\_KEEL & ensemble & RAW | fixed\_0.5 & 25 & 0.0000 & 0.0506 & 0.7847 & 0.0077 & 0.9696 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Abalone19\_KEEL & ensemble & RAW | val\_opt\_MCC & 25 & 0.0450 & 0.0506 & 0.7847 & 0.0077 & 0.9696 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Mammography\_OpenML & A & Auto\_Original | val\_opt\_MCC & 25 & 0.6012 & 0.7657 & 0.9554 & 0.0272 & 0.3026 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Mammography\_OpenML & A & Platt | fixed\_0.5 & 25 & 0.6165 & 0.7657 & 0.9554 & 0.0269 & 0.3098 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Mammography\_OpenML & A & Platt | val\_opt\_MCC & 25 & 0.6018 & 0.7657 & 0.9554 & 0.0269 & 0.3098 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Mammography\_OpenML & A & RAW | fixed\_0.5 & 25 & 0.6753 & 0.7657 & 0.9554 & 0.0118 & 0.3034 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Mammography\_OpenML & A & RAW | val\_opt\_MCC & 25 & 0.6164 & 0.7657 & 0.9554 & 0.0118 & 0.3034 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Mammography\_OpenML & KD\_RCF & Auto\_Original | val\_opt\_MCC & 25 & 0.6035 & 0.7617 & 0.9550 & 0.0188 & 0.3206 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Mammography\_OpenML & KD\_RCF & Platt | fixed\_0.5 & 25 & 0.6294 & 0.7617 & 0.9550 & 0.0202 & 0.3143 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Mammography\_OpenML & KD\_RCF & Platt | val\_opt\_MCC & 25 & 0.6056 & 0.7617 & 0.9550 & 0.0202 & 0.3143 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Mammography\_OpenML & KD\_RCF & RAW | fixed\_0.5 & 25 & 0.6732 & 0.7617 & 0.9550 & 0.0114 & 0.3287 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Mammography\_OpenML & KD\_RCF & RAW | val\_opt\_MCC & 25 & 0.6111 & 0.7617 & 0.9550 & 0.0114 & 0.3287 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Mammography\_OpenML & ensemble & Auto\_Original | val\_opt\_MCC & 25 & 0.6323 & 0.7715 & 0.9535 & 0.0149 & 0.3086 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Mammography\_OpenML & ensemble & Platt | fixed\_0.5 & 25 & 0.6596 & 0.7715 & 0.9535 & 0.0149 & 0.3102 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Mammography\_OpenML & ensemble & Platt | val\_opt\_MCC & 25 & 0.6331 & 0.7715 & 0.9535 & 0.0149 & 0.3102 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Mammography\_OpenML & ensemble & RAW | fixed\_0.5 & 25 & 0.6796 & 0.7727 & 0.9535 & 0.0109 & 0.3351 & EXPLORATORY\_ONLY \\
-CALIBRATION\_THRESHOLD\_2x2 & Mammography\_OpenML & ensemble & RAW | val\_opt\_MCC & 25 & 0.6399 & 0.7727 & 0.9535 & 0.0109 & 0.3351 & EXPLORATORY\_ONLY \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Abalone19\_KEEL & A & G0\_frozen\_gt40 & 25 & 0.0407 & 0.0408 & 0.7564 & 0.0096 & 0.9124 & FROZEN\_BASELINE \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Abalone19\_KEEL & A & G1\_teacher\_pool\_open & 25 & 0.0383 & 0.0398 & 0.7526 & 0.0088 & 0.9458 & EXPLORATORY\_ONLY \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Abalone19\_KEEL & A & G2\_guarded\_platt\_open & 25 & 0.0465 & 0.0412 & 0.7609 & 0.0076 & 0.9730 & EXPLORATORY\_ONLY \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Abalone19\_KEEL & KD\_RCF & G0\_frozen\_gt40 & 25 & 0.0692 & 0.0395 & 0.7959 & 0.0078 & 0.9413 & FROZEN\_BASELINE \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Abalone19\_KEEL & KD\_RCF & G1\_teacher\_pool\_open & 25 & 0.0526 & 0.0370 & 0.7522 & 0.0078 & 0.9592 & EXPLORATORY\_ONLY \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Abalone19\_KEEL & KD\_RCF & G2\_guarded\_platt\_open & 25 & 0.0555 & 0.0383 & 0.7661 & 0.0076 & 0.9712 & EXPLORATORY\_ONLY \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Abalone19\_KEEL & noKD\_RCF & G0\_frozen\_gt40 & 25 & 0.0439 & 0.0452 & 0.7676 & 0.0105 & 0.9073 & FROZEN\_BASELINE \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Abalone19\_KEEL & noKD\_RCF & G1\_teacher\_pool\_open & 25 & 0.0569 & 0.0475 & 0.7812 & 0.0086 & 0.9460 & EXPLORATORY\_ONLY \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Abalone19\_KEEL & noKD\_RCF & G2\_guarded\_platt\_open & 25 & 0.0579 & 0.0480 & 0.7850 & 0.0076 & 0.9714 & EXPLORATORY\_ONLY \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Abalone19\_KEEL & teacher\_only & G0\_frozen\_gt40 & 25 & 0.0453 & 0.0483 & 0.7328 & 0.0077 & 0.9721 & FROZEN\_BASELINE \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Abalone19\_KEEL & teacher\_only & G1\_teacher\_pool\_open & 25 & 0.0628 & 0.0454 & 0.7696 & 0.0077 & 0.9724 & EXPLORATORY\_ONLY \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Abalone19\_KEEL & teacher\_only & G2\_guarded\_platt\_open & 25 & 0.0583 & 0.0446 & 0.7696 & 0.0076 & 0.9739 & EXPLORATORY\_ONLY \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Mammography\_OpenML & A & G0\_frozen\_gt40 & 25 & 0.6012 & 0.7657 & 0.9554 & 0.0272 & 0.3026 & FROZEN\_BASELINE \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Mammography\_OpenML & A & G1\_teacher\_pool\_open & 25 & 0.6012 & 0.7657 & 0.9554 & 0.0272 & 0.3026 & EXPLORATORY\_ONLY \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Mammography\_OpenML & A & G2\_guarded\_platt\_open & 25 & 0.5995 & 0.7653 & 0.9553 & 0.0270 & 0.3096 & EXPLORATORY\_ONLY \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Mammography\_OpenML & KD\_RCF & G0\_frozen\_gt40 & 25 & 0.6035 & 0.7617 & 0.9550 & 0.0188 & 0.3206 & FROZEN\_BASELINE \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Mammography\_OpenML & KD\_RCF & G1\_teacher\_pool\_open & 25 & 0.6035 & 0.7617 & 0.9550 & 0.0188 & 0.3206 & EXPLORATORY\_ONLY \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Mammography\_OpenML & KD\_RCF & G2\_guarded\_platt\_open & 25 & 0.6053 & 0.7608 & 0.9552 & 0.0203 & 0.3142 & EXPLORATORY\_ONLY \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Mammography\_OpenML & noKD\_RCF & G0\_frozen\_gt40 & 25 & 0.6199 & 0.7611 & 0.9516 & 0.0200 & 0.3224 & FROZEN\_BASELINE \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Mammography\_OpenML & noKD\_RCF & G1\_teacher\_pool\_open & 25 & 0.6199 & 0.7611 & 0.9516 & 0.0200 & 0.3224 & EXPLORATORY\_ONLY \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Mammography\_OpenML & noKD\_RCF & G2\_guarded\_platt\_open & 25 & 0.6210 & 0.7717 & 0.9530 & 0.0220 & 0.3058 & EXPLORATORY\_ONLY \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Mammography\_OpenML & teacher\_only & G0\_frozen\_gt40 & 25 & 0.6186 & 0.7548 & 0.9529 & 0.0149 & 0.3341 & FROZEN\_BASELINE \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Mammography\_OpenML & teacher\_only & G1\_teacher\_pool\_open & 25 & 0.6186 & 0.7548 & 0.9529 & 0.0149 & 0.3341 & EXPLORATORY\_ONLY \\
-SUPPORT\_GATE\_G0\_G1\_G2 & Mammography\_OpenML & teacher\_only & G2\_guarded\_platt\_open & 25 & 0.6241 & 0.7652 & 0.9547 & 0.0158 & 0.3184 & EXPLORATORY\_ONLY \\
+Teacher probability diagnostics & Abalone19 & LR teacher (Platt) & Frozen primary diagnostic & 25 & 0.069 & 0.0425 & 0.8348 & 0.0078 & 0.9711 & Diagnostic replay \\
+Teacher probability diagnostics & Abalone19 & LR teacher (raw) & Frozen primary diagnostic & 25 & 0.0792 & 0.0434 & 0.8352 & 0.1378 & 0.2159 & Diagnostic replay \\
+Teacher probability diagnostics & Abalone19 & RF teacher (Platt) & Frozen primary diagnostic & 25 & 0.0113 & 0.0359 & 0.701 & 0.0076 & 0.9788 & Diagnostic replay \\
+Teacher probability diagnostics & Abalone19 & RF teacher (raw) & Frozen primary diagnostic & 25 & 0.0405 & 0.0361 & 0.7329 & 0.0078 & 0.9567 & Diagnostic replay \\
+Teacher probability diagnostics & Abalone19 & XGBoost teacher (Platt) & Frozen primary diagnostic & 25 & 0.0493 & 0.0516 & 0.7582 & 0.0079 & 0.9611 & Diagnostic replay \\
+Teacher probability diagnostics & Abalone19 & XGBoost teacher (raw) & Frozen primary diagnostic & 25 & 0.0493 & 0.0516 & 0.7582 & 0.0079 & 0.9611 & Diagnostic replay \\
+Teacher probability diagnostics & Abalone19 & Teacher Ensemble & Frozen primary diagnostic & 25 & 0.045 & 0.0506 & 0.7847 & 0.0077 & 0.9696 & Diagnostic replay \\
+Raw student diagnostics & Abalone19 & KD (raw student) & Frozen primary diagnostic & 25 & 0.0526 & 0.0376 & 0.7882 & 0.0082 & 0.9173 & Diagnostic replay \\
+Raw student diagnostics & Abalone19 & EAKD student (raw) & Frozen primary diagnostic & 25 & 0.0525 & 0.0379 & 0.7484 & 0.0165 & 0.8121 & Diagnostic replay \\
+Raw student diagnostics & Abalone19 & Supervised MLP (raw) & Frozen primary diagnostic & 25 & 0.0559 & 0.0428 & 0.7535 & 0.0344 & 0.7563 & Diagnostic replay \\
+Sub-training OOF soft targets & Abalone19 & Sub-training OOF soft target & Frozen primary diagnostic & 25 & 0.055 & 0.0348 & 0.7576 & 0.0077 & 0.9679 & Diagnostic replay \\
+Final deployed branch diagnostics & Abalone19 & EAKD-RCF (winner: Fixed fusion) & Frozen primary diagnostic & 9 & 0.0353 & 0.04 & 0.7341 & 0.0109 & 0.9275 & Diagnostic replay \\
+Final deployed branch diagnostics & Abalone19 & EAKD-RCF (winner: Adaptive fusion) & Frozen primary diagnostic & 16 & 0.0437 & 0.0413 & 0.7689 & 0.0089 & 0.9039 & Diagnostic replay \\
+Final deployed branch diagnostics & Abalone19 & Conventional KD+RCF (winner: Fixed fusion) & Frozen primary diagnostic & 21 & 0.0742 & 0.0402 & 0.7944 & 0.0079 & 0.9401 & Diagnostic replay \\
+Final deployed branch diagnostics & Abalone19 & Conventional KD+RCF (winner: Adaptive fusion) & Frozen primary diagnostic & 4 & 0.0425 & 0.0354 & 0.804 & 0.0076 & 0.948 & Diagnostic replay \\
+Final deployed branch diagnostics & Abalone19 & KD (student output) & Frozen primary diagnostic & 25 & 0.0614 & 0.0376 & 0.7882 & 0.0079 & 0.9398 & Diagnostic replay \\
+Final deployed branch diagnostics & Abalone19 & EAKD+Fixed fusion & Frozen primary diagnostic & 25 & 0.0469 & 0.0402 & 0.7532 & 0.011 & 0.8915 & Diagnostic replay \\
+Final deployed branch diagnostics & Abalone19 & Supervised MLP+RCF (winner: Fixed fusion) & Frozen primary diagnostic & 6 & 0.0277 & 0.0642 & 0.7105 & 0.009 & 0.9532 & Diagnostic replay \\
+Final deployed branch diagnostics & Abalone19 & Supervised MLP+RCF (winner: Adaptive fusion) & Frozen primary diagnostic & 19 & 0.0491 & 0.0391 & 0.7856 & 0.011 & 0.8927 & Diagnostic replay \\
+Final deployed branch diagnostics & Abalone19 & EAKD student & Frozen primary diagnostic & 25 & 0.0526 & 0.0379 & 0.7484 & 0.014 & 0.8524 & Diagnostic replay \\
+Final deployed branch diagnostics & Abalone19 & Supervised MLP & Frozen primary diagnostic & 25 & 0.052 & 0.042 & 0.7224 & 0.0158 & 0.9236 & Diagnostic replay \\
+Raw student stage comparison & Abalone19 & EAKD-RCF (raw student) & Frozen primary diagnostic & 25 & 0.0525 & 0.0379 & 0.7484 & 0.0165 & 0.8121 & Diagnostic replay \\
+Raw student stage comparison & Abalone19 & Conventional KD+RCF (raw student) & Frozen primary diagnostic & 25 & 0.0526 & 0.0376 & 0.7882 & 0.0082 & 0.9173 & Diagnostic replay \\
+Raw student stage comparison & Abalone19 & EAKD+Fixed fusion (raw student) & Frozen primary diagnostic & 25 & 0.0525 & 0.0379 & 0.7484 & 0.0165 & 0.8121 & Diagnostic replay \\
+Raw student stage comparison & Abalone19 & Supervised MLP+RCF (raw student) & Frozen primary diagnostic & 25 & 0.0559 & 0.0428 & 0.7535 & 0.0344 & 0.7563 & Diagnostic replay \\
+Calibration × threshold sensitivity (exploratory) & Abalone19 & EAKD-RCF & Primary auto calibration + Val MCC threshold & 25 & 0.0407 & 0.0408 & 0.7564 & 0.0096 & 0.9124 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Abalone19 & EAKD-RCF & Platt calibration + fixed 0.5 threshold & 25 & 0.0 & 0.0408 & 0.7564 & 0.0076 & 0.9711 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Abalone19 & EAKD-RCF & Platt calibration + Val MCC threshold & 25 & 0.0401 & 0.0408 & 0.7564 & 0.0076 & 0.9711 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Abalone19 & EAKD-RCF & Raw probability + fixed 0.5 threshold & 25 & 0.0 & 0.042 & 0.7725 & 0.0104 & 0.8843 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Abalone19 & EAKD-RCF & Raw probability + Val MCC threshold & 25 & 0.0435 & 0.042 & 0.7725 & 0.0104 & 0.8843 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Abalone19 & Conventional KD+RCF & Primary auto calibration + Val MCC threshold & 25 & 0.0692 & 0.0395 & 0.7959 & 0.0078 & 0.9413 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Abalone19 & Conventional KD+RCF & Platt calibration + fixed 0.5 threshold & 25 & 0.0 & 0.0395 & 0.7959 & 0.0076 & 0.968 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Abalone19 & Conventional KD+RCF & Platt calibration + Val MCC threshold & 25 & 0.0585 & 0.0395 & 0.7959 & 0.0076 & 0.968 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Abalone19 & Conventional KD+RCF & Raw probability + fixed 0.5 threshold & 25 & 0.0 & 0.0395 & 0.7959 & 0.0079 & 0.9324 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Abalone19 & Conventional KD+RCF & Raw probability + Val MCC threshold & 25 & 0.0665 & 0.0395 & 0.7959 & 0.0079 & 0.9324 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Abalone19 & Teacher Ensemble & Primary auto calibration + Val MCC threshold & 25 & 0.0453 & 0.0483 & 0.7328 & 0.0077 & 0.9721 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Abalone19 & Teacher Ensemble & Platt calibration + fixed 0.5 threshold & 25 & -0.0001 & 0.0483 & 0.7328 & 0.0077 & 0.9762 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Abalone19 & Teacher Ensemble & Platt calibration + Val MCC threshold & 25 & 0.048 & 0.0483 & 0.7328 & 0.0077 & 0.9762 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Abalone19 & Teacher Ensemble & Raw probability + fixed 0.5 threshold & 25 & 0.0 & 0.0506 & 0.7847 & 0.0077 & 0.9696 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Abalone19 & Teacher Ensemble & Raw probability + Val MCC threshold & 25 & 0.045 & 0.0506 & 0.7847 & 0.0077 & 0.9696 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Mammography & EAKD-RCF & Primary auto calibration + Val MCC threshold & 25 & 0.6012 & 0.7657 & 0.9554 & 0.0272 & 0.3026 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Mammography & EAKD-RCF & Platt calibration + fixed 0.5 threshold & 25 & 0.6165 & 0.7657 & 0.9554 & 0.0269 & 0.3098 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Mammography & EAKD-RCF & Platt calibration + Val MCC threshold & 25 & 0.6018 & 0.7657 & 0.9554 & 0.0269 & 0.3098 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Mammography & EAKD-RCF & Raw probability + fixed 0.5 threshold & 25 & 0.6753 & 0.7657 & 0.9554 & 0.0118 & 0.3034 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Mammography & EAKD-RCF & Raw probability + Val MCC threshold & 25 & 0.6164 & 0.7657 & 0.9554 & 0.0118 & 0.3034 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Mammography & Conventional KD+RCF & Primary auto calibration + Val MCC threshold & 25 & 0.6035 & 0.7617 & 0.955 & 0.0188 & 0.3206 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Mammography & Conventional KD+RCF & Platt calibration + fixed 0.5 threshold & 25 & 0.6294 & 0.7617 & 0.955 & 0.0202 & 0.3143 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Mammography & Conventional KD+RCF & Platt calibration + Val MCC threshold & 25 & 0.6056 & 0.7617 & 0.955 & 0.0202 & 0.3143 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Mammography & Conventional KD+RCF & Raw probability + fixed 0.5 threshold & 25 & 0.6732 & 0.7617 & 0.955 & 0.0114 & 0.3287 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Mammography & Conventional KD+RCF & Raw probability + Val MCC threshold & 25 & 0.6111 & 0.7617 & 0.955 & 0.0114 & 0.3287 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Mammography & Teacher Ensemble & Primary auto calibration + Val MCC threshold & 25 & 0.6323 & 0.7715 & 0.9535 & 0.0149 & 0.3086 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Mammography & Teacher Ensemble & Platt calibration + fixed 0.5 threshold & 25 & 0.6596 & 0.7715 & 0.9535 & 0.0149 & 0.3102 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Mammography & Teacher Ensemble & Platt calibration + Val MCC threshold & 25 & 0.6331 & 0.7715 & 0.9535 & 0.0149 & 0.3102 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Mammography & Teacher Ensemble & Raw probability + fixed 0.5 threshold & 25 & 0.6796 & 0.7727 & 0.9535 & 0.0109 & 0.3351 & Exploratory only \\
+Calibration × threshold sensitivity (exploratory) & Mammography & Teacher Ensemble & Raw probability + Val MCC threshold & 25 & 0.6399 & 0.7727 & 0.9535 & 0.0109 & 0.3351 & Exploratory only \\
+Candidate support-gate sensitivity (exploratory) & Abalone19 & EAKD-RCF & Primary support gate (min class > 40) & 25 & 0.0407 & 0.0408 & 0.7564 & 0.0096 & 0.9124 & Primary baseline \\
+Candidate support-gate sensitivity (exploratory) & Abalone19 & EAKD-RCF & Relaxed support gate (teachers admitted) & 25 & 0.0383 & 0.0398 & 0.7526 & 0.0088 & 0.9458 & Exploratory only \\
+Candidate support-gate sensitivity (exploratory) & Abalone19 & EAKD-RCF & Relaxed gate + guarded Platt & 25 & 0.0465 & 0.0412 & 0.7609 & 0.0076 & 0.973 & Exploratory only \\
+Candidate support-gate sensitivity (exploratory) & Abalone19 & Conventional KD+RCF & Primary support gate (min class > 40) & 25 & 0.0692 & 0.0395 & 0.7959 & 0.0078 & 0.9413 & Primary baseline \\
+Candidate support-gate sensitivity (exploratory) & Abalone19 & Conventional KD+RCF & Relaxed support gate (teachers admitted) & 25 & 0.0526 & 0.037 & 0.7522 & 0.0078 & 0.9592 & Exploratory only \\
+Candidate support-gate sensitivity (exploratory) & Abalone19 & Conventional KD+RCF & Relaxed gate + guarded Platt & 25 & 0.0555 & 0.0383 & 0.7661 & 0.0076 & 0.9712 & Exploratory only \\
+Candidate support-gate sensitivity (exploratory) & Abalone19 & Supervised MLP+RCF & Primary support gate (min class > 40) & 25 & 0.0439 & 0.0452 & 0.7676 & 0.0105 & 0.9073 & Primary baseline \\
+Candidate support-gate sensitivity (exploratory) & Abalone19 & Supervised MLP+RCF & Relaxed support gate (teachers admitted) & 25 & 0.0569 & 0.0475 & 0.7812 & 0.0086 & 0.946 & Exploratory only \\
+Candidate support-gate sensitivity (exploratory) & Abalone19 & Supervised MLP+RCF & Relaxed gate + guarded Platt & 25 & 0.0579 & 0.048 & 0.785 & 0.0076 & 0.9714 & Exploratory only \\
+Candidate support-gate sensitivity (exploratory) & Abalone19 & Teacher-only selection & Primary support gate (min class > 40) & 25 & 0.0453 & 0.0483 & 0.7328 & 0.0077 & 0.9721 & Primary baseline \\
+Candidate support-gate sensitivity (exploratory) & Abalone19 & Teacher-only selection & Relaxed support gate (teachers admitted) & 25 & 0.0628 & 0.0454 & 0.7696 & 0.0077 & 0.9724 & Exploratory only \\
+Candidate support-gate sensitivity (exploratory) & Abalone19 & Teacher-only selection & Relaxed gate + guarded Platt & 25 & 0.0583 & 0.0446 & 0.7696 & 0.0076 & 0.9739 & Exploratory only \\
+Candidate support-gate sensitivity (exploratory) & Mammography & EAKD-RCF & Primary support gate (min class > 40) & 25 & 0.6012 & 0.7657 & 0.9554 & 0.0272 & 0.3026 & Primary baseline \\
+Candidate support-gate sensitivity (exploratory) & Mammography & EAKD-RCF & Relaxed support gate (teachers admitted) & 25 & 0.6012 & 0.7657 & 0.9554 & 0.0272 & 0.3026 & Exploratory only \\
+Candidate support-gate sensitivity (exploratory) & Mammography & EAKD-RCF & Relaxed gate + guarded Platt & 25 & 0.5995 & 0.7653 & 0.9553 & 0.027 & 0.3096 & Exploratory only \\
+Candidate support-gate sensitivity (exploratory) & Mammography & Conventional KD+RCF & Primary support gate (min class > 40) & 25 & 0.6035 & 0.7617 & 0.955 & 0.0188 & 0.3206 & Primary baseline \\
+Candidate support-gate sensitivity (exploratory) & Mammography & Conventional KD+RCF & Relaxed support gate (teachers admitted) & 25 & 0.6035 & 0.7617 & 0.955 & 0.0188 & 0.3206 & Exploratory only \\
+Candidate support-gate sensitivity (exploratory) & Mammography & Conventional KD+RCF & Relaxed gate + guarded Platt & 25 & 0.6053 & 0.7608 & 0.9552 & 0.0203 & 0.3142 & Exploratory only \\
+Candidate support-gate sensitivity (exploratory) & Mammography & Supervised MLP+RCF & Primary support gate (min class > 40) & 25 & 0.6199 & 0.7611 & 0.9516 & 0.02 & 0.3224 & Primary baseline \\
+Candidate support-gate sensitivity (exploratory) & Mammography & Supervised MLP+RCF & Relaxed support gate (teachers admitted) & 25 & 0.6199 & 0.7611 & 0.9516 & 0.02 & 0.3224 & Exploratory only \\
+Candidate support-gate sensitivity (exploratory) & Mammography & Supervised MLP+RCF & Relaxed gate + guarded Platt & 25 & 0.621 & 0.7717 & 0.953 & 0.022 & 0.3058 & Exploratory only \\
+Candidate support-gate sensitivity (exploratory) & Mammography & Teacher-only selection & Primary support gate (min class > 40) & 25 & 0.6186 & 0.7548 & 0.9529 & 0.0149 & 0.3341 & Primary baseline \\
+Candidate support-gate sensitivity (exploratory) & Mammography & Teacher-only selection & Relaxed support gate (teachers admitted) & 25 & 0.6186 & 0.7548 & 0.9529 & 0.0149 & 0.3341 & Exploratory only \\
+Candidate support-gate sensitivity (exploratory) & Mammography & Teacher-only selection & Relaxed gate + guarded Platt & 25 & 0.6241 & 0.7652 & 0.9547 & 0.0158 & 0.3184 & Exploratory only \\
 \bottomrule
 \end{tabular}
-\\[2pt]\raggedright\footnotesize\textit{All exploratory diagnostics (G1, G2, Cal×Thresh 2×2) are strictly explanatory and never replace frozen Final-A.}
 \end{table}

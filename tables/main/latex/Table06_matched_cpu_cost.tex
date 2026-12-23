@@ -3,7 +3,7 @@
 \label{tab:table06_matched_cpu_cost}
 \begin{tabular}{lccccccccc}
 \toprule
-\textbf{Method} & \textbf{Shared Teacher (s)} & \textbf{Base/Student (s)} & \textbf{Fusion Head (s)} & \textbf{Cal \& Thresh (s)} & \textbf{Selection (s)} & \textbf{Full Train (s)} & \textbf{Shared Inc. (s)} & \textbf{Single Infer (ms)} & \textbf{Model Size (KB)} \\
+\textbf{Method} & \textbf{Shared Teacher (s)} & \textbf{Base/Student (s)} & \textbf{Fusion Head (s)} & \textbf{Cal \& Thresh (s)} & \textbf{Selection (s)} & \textbf{Full Train (s)} & \textbf{Shared Inc. (s)} & \textbf{Single Infer (ms)} & \textbf{Model Size (KiB)} \\
 \midrule
 LR & 0.000 & 0.033 & 0.0000 & 0.8972 & 0.00000 & 0.930 & 0.930 & 5.01 & 4.2 \\
 XGBoost & 0.000 & 0.144 & 0.0000 & 0.8971 & 0.00000 & 1.041 & 1.041 & 5.30 & 321.4 \\
@@ -17,5 +17,5 @@ Conventional KD + RCF & 121.604 & 6.963 & 0.0082 & 0.0758 & 0.00003 & 128.651 & 
 EAKD-RCF & 121.604 & 5.220 & 0.0080 & 0.0732 & 0.00004 & 126.905 & 5.301 & 101.00 & 3095.5 \\
 \bottomrule
 \end{tabular}
-\\[2pt]\raggedright\footnotesize\textit{Measured live on identical single-threaded deterministic CPU hardware without mixing historical 225-fold timings (Table S11a). Cleanly separates Conventional KD post-processing (0.0226 s, 6.98 ms inference, 46.6 KB) from Conventional KD + RCF (0.0840 s post-processing, 91.66 ms, 2,976.6 KB) and EAKD-RCF (0.0812 s post-processing, 101.00 ms, 3,095.5 KB).}
+\\[2pt]\raggedright\footnotesize\textit{Measured live on identical single-threaded deterministic CPU hardware without mixing historical 225-fold timings (Table S11a). Cleanly separates Conventional KD post-processing (0.0226 s, 6.98 ms inference, 46.6 KiB) from Conventional KD + RCF (0.0840 s post-processing, 91.66 ms, 2,976.6 KiB) and EAKD-RCF (0.0812 s post-processing, 101.00 ms, 3,095.5 KiB).}
 \end{table}
